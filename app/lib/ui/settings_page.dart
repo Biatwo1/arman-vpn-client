@@ -121,7 +121,7 @@ List<(String, List<SettingsEntry>)> settingsGroups(
       (SettingsSection.usage, Icons.data_usage_rounded, l.dataUsage),
       // The app's port and the web dashboard: computers only; last of all,
       // after the logs the computer's list adds.
-      if (!Platform.isAndroid)
+      if (!isPhonePlatform)
         (SettingsSection.advanced, Icons.build_outlined, l.sectionAdvanced),
     ],
   ),
@@ -649,7 +649,7 @@ class _SettingsPageState extends State<SettingsPage> {
             (ThemeMode.dark, l.themeDark, null),
           ],
         ),
-        if (!Platform.isAndroid)
+        if (!isPhonePlatform)
           _Choice<CloseAction>(
             icon: Icons.close_rounded,
             title: l.closeBehavior,
@@ -814,7 +814,7 @@ class _SettingsPageState extends State<SettingsPage> {
                   // phone's VPN 1500, the computer's TUN 9000.
                   value: switch (_get(['tun', 'mtu'])) {
                     final num n when n > 0 => '${n.toInt()}',
-                    _ => Platform.isAndroid ? '1500' : '9000',
+                    _ => isPhonePlatform ? '1500' : '9000',
                   },
                   validator: (v) {
                     final n = int.tryParse(v.trim());
@@ -829,7 +829,7 @@ class _SettingsPageState extends State<SettingsPage> {
                 ),
               ),
               // The phone never sleeps (the core turns it off there).
-              if (!Platform.isAndroid) _sleepChoice(l),
+              if (!isPhonePlatform) _sleepChoice(l),
             ],
           ),
         ),

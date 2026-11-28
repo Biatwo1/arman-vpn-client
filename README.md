@@ -24,13 +24,13 @@
 
 **Arman VPN** is a free, open-source VPN that works with a Firefox Account. It carries your internet traffic through Mozilla's servers, on **Fastly**'s infrastructure, over secure **HTTP/1.1, HTTP/2, and HTTP/3** tunnels.
 
-For **Android, Windows, macOS, and Linux**; completely free, with no ads.
+For **Android, iPhone (sideload), Windows, macOS, and Linux**; completely free, with no ads.
 
 <p align="center"><a href="https://raw.githubusercontent.com/armanlife/arman-vpn-client/main/docs/screenshots/main.webp" target="_blank"><img src="docs/screenshots/main.webp" width="720" alt="Arman VPN"></a></p>
 
 ## 🚀 Main features
 
-✈️ Cross-platform: Android, Windows, macOS, and Linux
+✈️ Cross-platform: Android, iPhone (sideload), Windows, macOS, and Linux
 
 📺 Android TV: works with the remote control
 

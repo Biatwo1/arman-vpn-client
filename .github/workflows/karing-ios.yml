@@ -1,0 +1,95 @@
+name: Karing iOS unsigned IPA
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'app/lib/karing/**'
+      - 'app/lib/main.dart'
+      - 'app/ios/Runner/**'
+      - 'app/ios/scripts/configure_karing_ios.rb'
+      - 'app/ios/scripts/generate_icons.py'
+      - 'app/pubspec.yaml'
+      - 'karing-worker/**'
+      - '.github/workflows/karing-ios.yml'
+  pull_request:
+    paths:
+      - 'app/lib/karing/**'
+      - 'app/lib/main.dart'
+      - 'app/ios/Runner/**'
+      - 'app/ios/scripts/configure_karing_ios.rb'
+      - 'app/ios/scripts/generate_icons.py'
+      - 'app/pubspec.yaml'
+      - 'karing-worker/**'
+      - '.github/workflows/karing-ios.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: karing-ios-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: 3.50.1
+  BUNDLE_ID: ${{ vars.IOS_BUNDLE_ID || 'com.arman.karing' }}
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Test config worker
+        run: node --test ../karing-worker/test/worker.test.js
+
+      - name: Generate iOS shell
+        run: flutter create --platforms=ios --org com.arman --project-name arman_vpn .
+
+      - name: Install dependencies
+        run: |
+          flutter pub get
+          gem install xcodeproj --no-document
+          python3 -m pip install --quiet Pillow
+
+      - name: Analyze and test Flutter app
+        run: |
+          flutter analyze --no-pub
+          flutter test --no-pub
+
+      - name: Generate app icon
+        run: python3 ios/scripts/generate_icons.py
+
+      - name: Configure Karing app
+        run: ruby ios/scripts/configure_karing_ios.rb
+
+      - name: Build unsigned app
+        run: flutter build ios --release --no-codesign
+
+      - name: Package unsigned IPA
+        run: |
+          rm -rf build/ios/unsigned-ipa
+          mkdir -p build/ios/unsigned-ipa/Payload
+          cp -R build/ios/iphoneos/Runner.app build/ios/unsigned-ipa/Payload/
+          cd build/ios/unsigned-ipa
+          zip -q -r ../arman-karing-unsigned.ipa Payload
+
+      - name: Upload unsigned IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: arman-karing-unsigned-ipa
+          path: build/ios/arman-karing-unsigned.ipa
+          if-no-files-found: error

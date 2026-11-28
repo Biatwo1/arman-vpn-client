@@ -1,11 +1,10 @@
-import 'dart:io';
-
 import 'package:material_ui/material_ui.dart';
 
 import '../app_settings.dart';
 import '../core/android_core.dart';
 import '../core/core_controller.dart';
 import '../l10n/app_localizations.dart';
+import '../platform.dart';
 import 'about_page.dart';
 import 'format.dart';
 import 'announcement_panel.dart';
@@ -273,7 +272,7 @@ class _SettingsListState extends State<_SettingsList> {
       SettingsSection.relay,
       SettingsSection.fragment,
       SettingsSection.upstreamProxy,
-      if (!Platform.isAndroid) SettingsSection.advanced,
+      if (!isPhonePlatform) SettingsSection.advanced,
     };
     // The sections' own settings, when something was typed: each one under
     // the section that holds it, so one tap opens it.
@@ -343,7 +342,7 @@ class _SettingsListState extends State<_SettingsList> {
           ),
           // The app's port and the web dashboard: computers only (a narrow
           // window shows this layout too); last of all.
-          if (!Platform.isAndroid)
+          if (!isPhonePlatform)
             section(
               SettingsSection.advanced,
               Icons.build_outlined,

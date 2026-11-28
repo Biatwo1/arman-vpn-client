@@ -7,9 +7,11 @@ import 'app_settings.dart';
 import 'core/android_core.dart';
 import 'core/core_api.dart';
 import 'core/core_controller.dart';
+import 'core/ios_core.dart';
 import 'core/updates.dart';
 import 'core/core_process.dart';
 import 'core/ports.dart';
+import 'karing/karing_app.dart';
 import 'core/tun_service.dart';
 import 'desktop/desktop_integration.dart';
 import 'ui/app.dart';
@@ -21,6 +23,7 @@ import 'ui/app.dart';
 Future<void> main(List<String> args) async {
   WidgetsFlutterBinding.ensureInitialized();
   if (Platform.isAndroid) return runAndroid();
+  if (Platform.isIOS) return runKaringApp();
   final dataDir = CoreLocator.dataDir(args);
   final settings = await AppSettings.load(dataDir);
   final process = CoreProcess(
@@ -91,6 +94,40 @@ Future<void> runAndroid() async {
     AndroidCore(dataDir).connect,
     turnOn: AndroidCore.setOn,
   )..start();
+  AppLifecycleListener(
+    onResume: core.retryNow,
+    onShow: () => core.onScreen = true,
+    onHide: () => core.onScreen = false,
+  );
+  Updates.start(core, settings);
+  runApp(VpnApp(core: core, settings: settings));
+}
+
+Future<void> runKaringApp() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(const KaringApp());
+}
+
+/// iOS: the app process owns the core until a packet tunnel starts; the
+/// extension then owns it so the tunnel survives the UI being suspended.
+Future<void> runIOS() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+  SystemChrome.setSystemUIOverlayStyle(
+    const SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,
+      systemNavigationBarColor: Colors.transparent,
+    ),
+  );
+  final dataDir = await IosCore.dataDir();
+  final settings = await AppSettings.load(dataDir);
+  if (settings.firstRun) {
+    settings.firstRunRegion = AppSettings.regionForCountries([
+      WidgetsBinding.instance.platformDispatcher.locale.countryCode,
+    ]);
+  }
+  final core = CoreController(IosCore(dataDir).connect, turnOn: IosCore.setOn)
+    ..start();
   AppLifecycleListener(
     onResume: core.retryNow,
     onShow: () => core.onScreen = true,

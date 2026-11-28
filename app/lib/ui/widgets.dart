@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../app_info.dart';
-import '../core/android_core.dart';
 import '../core/core_api.dart';
 import '../core/models.dart';
 import '../core/ports.dart';

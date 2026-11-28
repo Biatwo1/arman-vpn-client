@@ -164,6 +164,71 @@ there with 404), for example `JAVA_TOOL_OPTIONS="-Dhttps.proxyHost=127.0.0.1
 -Dhttps.proxyPort=<port> -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=<port>"`.
 `ndkVersion` names the NDK installed here.
 
+## iOS Karing companion (free sideload)
+
+The current iOS entry point is a companion UI for the independently signed
+Karing app. It manages VLESS, VMess, Trojan and Shadowsocks links, generates
+Clash YAML, edits routing rules, tests TCP reachability, and calls Karing's
+`karing://install-config`, `connect`, `disconnect` and `reconnect` routes.
+Karing performs the system VPN work, so this app does not include a Network
+Extension, Go mobile framework or App Group and can be signed with a free
+Apple ID.
+
+The flow is:
+
+1. Install the official Karing app and complete its first VPN authorization.
+2. Import node links or a line-based/base64 subscription in the companion.
+3. Deploy the optional `karing-worker` Cloudflare Worker and enter its HTTPS
+   URL plus `UPLOAD_TOKEN` in Settings.
+4. Tap **导入配置到 Karing** and confirm the import inside Karing.
+5. Select the profile/node in Karing, then use either app to request connect.
+
+Karing has no supported status callback or third-party control API. The
+companion cannot silently select a newly imported profile, read live VPN
+status, or return Karing's latency results. Its TCP test only measures whether
+`server:port` is reachable; Karing's `url-test` group performs the real proxy
+selection. The original Mozilla Guardian/FxA HTTP CONNECT tunnel is not a
+Karing-compatible node format.
+
+### Build an unsigned IPA without a Mac
+
+The workflow `.github/workflows/karing-ios.yml` runs on a free GitHub-hosted
+macOS runner for public repositories and produces
+`arman-karing-unsigned-ipa`. It needs no Apple secrets. Set the optional
+repository variable `IOS_BUNDLE_ID` if `com.arman.karing` is not suitable.
+Download the artifact, sign the IPA with Sideloadly on Windows using a free
+Apple ID, and install it through 爱思助手. Trust the profile under
+**Settings > General > VPN & Device Management**. Free profiles normally
+expire after seven days and must be re-signed.
+
+### Deploy the config worker
+
+The worker stores a config in Cloudflare KV for ten minutes. Uploads require
+the secret token; the returned `/c/<id>` URL is unguessable and served with
+`Cache-Control: no-store`. Do not put node passwords in public repositories.
+
+```bash
+cd karing-worker
+npm install
+npx wrangler kv namespace create CONFIGS
+# Put the returned namespace id in wrangler.toml.
+npx wrangler secret put UPLOAD_TOKEN
+npx wrangler deploy
+```
+
+Use the deployed HTTPS Worker URL and the same token in the app. The app can
+delete the hosted config after import, and the worker removes it automatically
+when the KV TTL expires.
+
+### Legacy Packet Tunnel build
+
+The earlier paid-account Packet Tunnel implementation remains in
+`ios/ArmanTunnel`, `ios/scripts/configure_ios.rb` and
+`.github/workflows/ios.yml`. It is not included in the Karing build. Restoring
+that mode requires switching `lib/main.dart` back to `runIOS()` and using a
+paid Apple Developer account with `packet-tunnel-provider`, App IDs for the
+app and extension, an App Group, and a registered device.
+
 ## Languages and first run
 
 English (bundled Inter UI font), Persian (right to left, Vazirmatn font under the SIL Open Font

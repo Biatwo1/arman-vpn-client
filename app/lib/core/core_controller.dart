@@ -247,7 +247,14 @@ class CoreController extends ChangeNotifier {
     notifyListeners();
     try {
       await (turnOn ?? _require().setPower)(on);
-      final api = _require();
+      if (turnOn != null) {
+        // iOS hands the core from the app process to the tunnel extension
+        // (and back), so the old loopback client cannot survive the handoff.
+        _api?.close();
+        _api = null;
+        unavailable = null;
+      }
+      final api = _api ??= await _connect();
       for (var i = 0; i < 20; i++) {
         final next = await api.status();
         status = next;

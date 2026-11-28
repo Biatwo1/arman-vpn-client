@@ -20,7 +20,10 @@ import 'widgets.dart';
 /// (WebView2 on Windows, the system WebView on Android, WKWebView on
 /// macOS).
 bool get browserSignInSupported =>
-    Platform.isWindows || Platform.isAndroid || Platform.isMacOS;
+    Platform.isWindows ||
+    Platform.isAndroid ||
+    Platform.isIOS ||
+    Platform.isMacOS;
 
 /// The Windows browser views share one WebView2 environment, made once per
 /// run of the app with the sign-in proxy it is given then; the core is
@@ -70,7 +73,10 @@ String _loginUrl(String email) => Uri.https('accounts.firefox.com', '/', {
 
 /// A Firefox user agent: accounts.firefox.com only speaks its WebChannel
 /// to what looks like Firefox.
-String get _userAgent => Platform.isAndroid
+String get _userAgent => Platform.isIOS
+    ? 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) '
+          'AppleWebKit/605.1.15 Version/18.0 Mobile/15E148 Safari/604.1 FxiOS/145.0'
+    : Platform.isAndroid
     ? 'Mozilla/5.0 (Android 14; Mobile; rv:145.0) Gecko/145.0 Firefox/145.0'
     : Platform.isMacOS
     ? 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:145.0) '
@@ -84,7 +90,9 @@ String get _userAgent => Platform.isAndroid
 /// connects by itself.
 Future<bool> _setViewProxy(String? address) async {
   try {
-    return Platform.isAndroid
+    return Platform.isIOS
+        ? false
+        : Platform.isAndroid
         ? await AndroidCore.setWebViewProxy(address)
         : await DesktopBridge.setWebViewProxy(address);
   } on PlatformException {

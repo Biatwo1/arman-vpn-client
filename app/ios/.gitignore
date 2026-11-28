@@ -1,0 +1,15 @@
+# Xcode and CocoaPods output
+Pods/
+.build/
+DerivedData/
+Runner.xcworkspace/
+.symlinks/
+xcuserdata/
+
+# Flutter generates these from the Dart project on every build.
+Flutter/
+Runner/GeneratedPluginRegistrant.*
+
+# Native frameworks are rebuilt on the macOS runner.
+Frameworks/Mobile.xcframework/
+Frameworks/libhev-socks5-tunnel.xcframework/

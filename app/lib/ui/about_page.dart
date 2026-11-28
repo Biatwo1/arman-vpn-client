@@ -189,7 +189,7 @@ class _AboutPageState extends State<AboutPage> {
               ],
               // The data folder: not on a phone, where it is the app's
               // private storage, which nobody can open.
-              if (!Platform.isAndroid &&
+              if (!isPhonePlatform &&
                   status != null &&
                   status.dataDir.isNotEmpty) ...[
                 const Divider(height: 24),

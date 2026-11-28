@@ -13,6 +13,7 @@ import (
 	"net"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strconv"
 	"strings"
 	"sync"
@@ -356,6 +357,16 @@ func tun2socksConfig(mtu int32, listener, user, password string) (string, error)
 		return "", err
 	}
 	network, netmask := tun.FakeNet()
+	sessions := tunMaxSessions
+	cacheSize := 10000
+	iosLimits := ""
+	if runtime.GOOS == "ios" {
+		// Packet-tunnel extensions have a much tighter memory budget than
+		// Android's service. Keep enough headroom for the Go core and lwIP.
+		sessions = 300
+		cacheSize = 2048
+		iosLimits = "  task-stack-size: 32768\n  tcp-buffer-size: 32768\n"
+	}
 	return fmt.Sprintf(`tunnel:
   mtu: %d
 socks5:
@@ -370,11 +381,11 @@ mapdns:
   port: 53
   network: %s
   netmask: %s
-  cache-size: 10000
+  cache-size: %d
 misc:
-  connect-timeout: %d
+%s  connect-timeout: %d
   tcp-read-write-timeout: %d
   udp-read-write-timeout: %d
   max-session-count: %d
-`, mtu, host, port, user, password, network, netmask, tunConnectTimeout, tunIdleTimeout, tunUDPIdleTimeout, tunMaxSessions), nil
+`, mtu, host, port, user, password, network, netmask, cacheSize, iosLimits, tunConnectTimeout, tunIdleTimeout, tunUDPIdleTimeout, sessions), nil
 }

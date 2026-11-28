@@ -15,6 +15,11 @@ class CoreEndpoint {
   final String token;
 }
 
+/// The user did not allow the app to set up a VPN.
+class VpnNotAllowed implements Exception {
+  const VpnNotAllowed();
+}
+
 /// Why the app cannot reach the core; the UI words it.
 enum CoreProblem {
   /// The app started the core and waits for its API.
@@ -38,6 +43,7 @@ enum CoreProblem {
   exited,
 }
 
+/// A failed read while the core is starting or has stopped.
 class CoreUnavailable implements Exception {
   const CoreUnavailable(this.problem, [this.detail = '']);
 

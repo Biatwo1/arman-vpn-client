@@ -90,11 +90,6 @@ class AppRouting {
   ].join('|');
 }
 
-/// The user did not allow the app to set up a VPN.
-class VpnNotAllowed implements Exception {
-  const VpnNotAllowed();
-}
-
 /// The core on Android: it runs in this app's process. It starts with the
 /// proxy off while the UI is open, so settings and accounts work; turned
 /// on, a foreground service (android/.../CoreService.kt) keeps it running
