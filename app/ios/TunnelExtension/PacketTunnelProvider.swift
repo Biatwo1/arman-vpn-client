@@ -56,24 +56,24 @@ class PacketTunnelProvider: NEPacketTunnelProvider {
         let dataDir = try self.dataDir()
         // The core, in this process, with the proxy on: it keeps the
         // connection to Mozilla, which iOS keeps alive with the extension.
-        try Mobile.startDataDir(dataDir, on: true)
+        try MobileStart(dataDir, true)
 
         // The VPN's interface: tun.mtu when the user set one, else ours.
-        var mtu = Mobile.tunMTU()
+        var mtu = MobileTunMTU()
         if mtu <= 0 { mtu = 1500 }
-        let config = try Mobile.tunConfigMtu(mtu)
+        let config = try MobileTunConfig(mtu)
 
         // The tunnel fd the engine works on: one end of a datagram
         // socketpair, in the utun protocol's form (a 4-byte address family
         // before each IP packet). This provider pumps the other end.
         var fds: [Int32] = [0, 0]
         guard socketpair(AF_UNIX, Int32(SOCK_DGRAM), 0, &fds) == 0 else {
-            Mobile.stop()
+            MobileStop()
             throw ProviderError.engine("socketpair failed (\(errno))")
         }
         engineSocket = fds[1]
         if hev_bridge_start(config, fds[0]) != 0 {
-            Mobile.stop()
+            MobileStop()
             throw ProviderError.engine("the tunnel engine did not start")
         }
 
@@ -98,8 +98,8 @@ class PacketTunnelProvider: NEPacketTunnelProvider {
         }
         writeThread = nil
         hev_bridge_stop()
-        Mobile.stopTun()
-        Mobile.stop()
+        MobileStopTun()
+        MobileStop()
     }
 
     // MARK: - The interface
@@ -185,7 +185,7 @@ class PacketTunnelProvider: NEPacketTunnelProvider {
     private func watchNetwork() {
         let monitor = NWPathMonitor()
         monitor.pathUpdateHandler = { path in
-            Mobile.networkChanged(path.status == .satisfied)
+            MobileNetworkChanged(path.status == .satisfied)
         }
         monitor.start(queue: DispatchQueue(label: "path"))
         pathMonitor = monitor
@@ -199,7 +199,7 @@ class PacketTunnelProvider: NEPacketTunnelProvider {
         timer.schedule(repeating: .seconds(3))
         timer.setEventHandler { [weak self] in
             guard let self, self.started else { return }
-            if !Mobile.running() || !Mobile.isOn() || !hev_bridge_running() {
+            if !MobileRunning() || !MobileIsOn() || !hev_bridge_running() {
                 self.cancelTunnelWithError(ProviderError.engine("the tunnel ended"))
                 return
             }

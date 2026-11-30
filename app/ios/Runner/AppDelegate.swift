@@ -31,8 +31,8 @@ class AppDelegate: FlutterAppDelegate {
     /// process's core once the UI is gone, MainActivity's onDestroy. (The
     /// extension keeps its own while the VPN is up.)
     override func applicationWillTerminate(_ application: UIApplication) {
-        if Mobile.running() {
-            Mobile.stop()
+        if MobileRunning() {
+            MobileStop()
         }
         super.applicationWillTerminate(application)
     }
@@ -46,7 +46,7 @@ class AppDelegate: FlutterAppDelegate {
         case "isRunning":
             isRunning(result)
         case "dashboardAddress":
-            result(Mobile.running() ? Mobile.dashboardAddress() : savedDashboardAddress())
+            result(MobileRunning() ? MobileDashboardAddress() : savedDashboardAddress())
         case "setOn":
             let on = (call.arguments as? [String: Any])?["on"] as? Bool ?? false
             setOn(on, result: result)
@@ -69,7 +69,7 @@ class AppDelegate: FlutterAppDelegate {
     private func dataDir() -> String? {
         guard
             let group = FileManager.default.containerURL(
-                forSecurityApplicationGroupIdentifier: Self.appGroup)
+                forSecurityApplicationGroupIdentifier: Vpn.appGroup)
         else { return nil }
         return group.appendingPathComponent("core").path
     }
@@ -79,7 +79,7 @@ class AppDelegate: FlutterAppDelegate {
     /// the VPN is up, and the UI never comes here then). An error's message,
     /// or nil.
     private func startCore(_ result: @escaping FlutterResult) {
-        if Mobile.running() {
+        if MobileRunning() {
             result(nil)
             return
         }
@@ -88,7 +88,7 @@ class AppDelegate: FlutterAppDelegate {
             return
         }
         do {
-            try Mobile.startDataDir(dir, on: false)
+            try MobileStart(dir, false)
             result(nil)
         } catch {
             result("\(error)")
@@ -98,7 +98,7 @@ class AppDelegate: FlutterAppDelegate {
     /// Whether a core answers: one in this process, or the extension's
     /// while the VPN is up.
     private func isRunning(_ result: @escaping FlutterResult) {
-        if Mobile.running() {
+        if MobileRunning() {
             result(true)
             return
         }
@@ -139,7 +139,7 @@ class AppDelegate: FlutterAppDelegate {
             Vpn.turnOff {
                 // The UI keeps talking to a core: start this process's own.
                 if let dir = self.dataDir() {
-                    try? Mobile.startDataDir(dir, on: false)
+                    try? MobileStart(dir, false)
                 }
                 result(nil)
             }
@@ -262,8 +262,8 @@ enum Vpn {
     static func turnOn(_ completion: @escaping (Error?) -> Void) {
         // The in-process core (if any) goes first, so the extension's owns
         // the data folder alone.
-        Mobile.stopTun()
-        Mobile.stop()
+        MobileStopTun()
+        MobileStop()
         load { managers, _ in
             let manager = managers?.first ?? makeManager()
             manager.isEnabled = true
