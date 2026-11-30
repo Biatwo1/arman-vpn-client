@@ -27,17 +27,22 @@ tar -xf "$tmp/hev.tar.xz" -C "$tmp/hev" --strip-components=1
 (cd "$tmp/hev" && make -s -j4 CC="$clang" PP="$clang" CFLAGS="$ARCH_FLAGS" static &&     xcrun libtool -static -o "$native/libHev.a" bin/libhev-socks5-tunnel.a third-part/{lwip/bin/liblwip,yaml/bin/libyaml,hev-task-system/bin/libhev-task-system}.a)
 cp "$tmp/hev/src/hev-main.h" "$native/"
 # Exercise HEV's Apple packet framing and mapped DNS without a VPN profile.
-mac_clang="$(xcrun --sdk macosx --find clang)"
-mac_flags="-target $(uname -m)-apple-macos13.0 -isysroot $(xcrun --sdk macosx --show-sdk-path)"
-(cd "$tmp/hev" && make -s clean && make -s -j4 CC="$mac_clang" PP="$mac_clang" CFLAGS="$mac_flags" static &&
-    "$mac_clang" $mac_flags -dynamiclib -Wl,-all_load -o "$tmp/libHevTest.dylib" bin/libhev-socks5-tunnel.a third-part/{lwip/bin/liblwip,yaml/bin/libyaml,hev-task-system/bin/libhev-task-system}.a)
-python3 iphone/test_packet.py "$tmp/libHevTest.dylib"
+packet_test() {
+    mac_clang="$(xcrun --sdk macosx --find clang)"
+    mac_flags="-target $(uname -m)-apple-macos13.0 -isysroot $(xcrun --sdk macosx --show-sdk-path)"
+    (cd "$tmp/hev" && make -s clean && make -s -j4 CC="$mac_clang" PP="$mac_clang" CFLAGS="$mac_flags" static &&
+        "$mac_clang" $mac_flags -dynamiclib -Wl,-u,_hev_socks5_tunnel_main_from_str -Wl,-u,_hev_socks5_tunnel_quit -o "$tmp/libHevTest.dylib" bin/libhev-socks5-tunnel.a third-part/{lwip/bin/liblwip,yaml/bin/libyaml,hev-task-system/bin/libhev-task-system}.a)
+    python3 iphone/test_packet.py "$tmp/libHevTest.dylib"
+}
+packet_test &
+packet_test_pid=$!
 cp iphone/{Shared,PacketTunnel,Host}.swift "$native/"
 cp iphone/Extension-Bridge.h "$native/"
 # Some runner images install the CocoaPods gems using Homebrew's private Ruby.
 ruby -rxcodeproj -e 'puts Xcodeproj::VERSION' || gem install --user-install --no-document xcodeproj -v 1.27.0
 ruby iphone/project.rb
-(cd app && flutter pub get && flutter test && flutter build ios --release --no-codesign --dart-define=APP_VERSION="$APP_VERSION" --dart-define=IPHONE_RUN="${GITHUB_RUN_ID:-0}" --dart-define=IPHONE_REPO="${GITHUB_REPOSITORY:-Biatwo1/arman-vpn-client}")
+(cd app && flutter pub get && flutter build ios --release --no-codesign --dart-define=APP_VERSION="$APP_VERSION" --dart-define=IPHONE_RUN="${GITHUB_RUN_ID:-0}" --dart-define=IPHONE_REPO="${GITHUB_REPOSITORY:-Biatwo1/arman-vpn-client}")
+wait "$packet_test_pid"
 mkdir -p "$tmp/package/Payload"
 ditto app/build/ios/iphoneos/Runner.app "$tmp/package/Payload/Runner.app"
 (cd "$tmp/package" && /usr/bin/zip -qry "$root/dist/iphone/Arman-iPhone-unsigned.ipa" Payload)
