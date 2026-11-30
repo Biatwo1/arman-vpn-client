@@ -6,7 +6,7 @@ process. The port follows the Android app (app/README.md):
 
 * the UI is the same Flutter app; its platform side is the method channel
   `app/ios` (AppDelegate.swift), MainActivity.kt's
-* the Go core (core/mobile, gomobile: ArmanCore.framework) runs in the
+* the Go core (core/mobile, gomobile: ArmanCore.xcframework) runs in the
   app's process while the UI is open (the proxy off, so settings and
   accounts work), and in the extension's process while the VPN is up,
   which iOS keeps running with the UI closed

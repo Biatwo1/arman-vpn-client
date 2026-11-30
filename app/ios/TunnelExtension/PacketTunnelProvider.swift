@@ -3,7 +3,7 @@ import NetworkExtension
 import ArmanCore
 
 /// The VPN on iOS: this extension (its process) runs the Go core
-/// (ArmanCore.framework, gomobile's build of core/mobile) with the proxy
+/// (ArmanCore.xcframework, gomobile's build of core/mobile) with the proxy
 /// on, and hev-socks5-tunnel turns the VPN's packets into SOCKS5
 /// connections to it — Android's CoreService and Tun2Socks in one. The
 /// provider's own traffic does not go through the VPN, as on Android,

@@ -7,7 +7,8 @@
 #   scripts/build-ios.sh [--out-dir DIR]
 #
 # What it builds:
-#   core/mobile (Go) -> app/ios/Frameworks/ArmanCore.framework  (gomobile)
+#   core/mobile (Go) -> app/ios/Frameworks/ArmanCore.xcframework  (gomobile:
+#     this version of gomobile outputs nothing else)
 #   the Runner app  (Flutter, app/ios) — links and embeds the framework
 #   the TunnelExtension (app/ios/TunnelExtension) — the VPN: the Go core
 #     and hev-socks5-tunnel (app/android/hev-socks5-tunnel) in the
@@ -35,11 +36,11 @@ command -v gomobile >/dev/null || {
     go install "golang.org/x/mobile/cmd/gomobile@$GOMOBILE_VERSION" "golang.org/x/mobile/cmd/gobind@$GOMOBILE_VERSION"
 }
 
-echo "== the Go core: ArmanCore.framework"
+echo "== the Go core: ArmanCore.xcframework"
 mkdir -p app/ios/Frameworks
-rm -rf app/ios/Frameworks/ArmanCore.framework
+rm -rf app/ios/Frameworks/ArmanCore.xcframework
 (cd core && gomobile bind -target=ios -trimpath -ldflags "$LD_FLAGS" \
-    -o ../app/ios/Frameworks/ArmanCore.framework ./mobile)
+    -o ../app/ios/Frameworks/ArmanCore.xcframework ./mobile)
 
 echo "== the app"
 (cd app && flutter pub get)

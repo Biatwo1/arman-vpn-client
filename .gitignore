@@ -19,7 +19,7 @@
 # gomobile's output for the Android app (core.aar, core-sources.jar),
 # rebuilt from core/ (see core/doc/DEVELOPMENT.md).
 /app/android/app/libs/
-# gomobile's output for the iOS app (ArmanCore.framework),
+# gomobile's output for the iOS app (ArmanCore.xcframework),
 # rebuilt by scripts/build-ios.sh.
 /app/ios/Frameworks/
 

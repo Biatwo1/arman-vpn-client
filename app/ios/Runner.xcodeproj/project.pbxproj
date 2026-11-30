@@ -200,9 +200,9 @@
 		3CF066541F7612B2F38C29ED /* writer.c in Sources */ = {isa = PBXBuildFile; fileRef = 5B13F9D1E7E49A31505C4658 /* writer.c */; };
 		CDC9F3B6A16B6F19143FF9B2 /* PacketTunnelProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = B73BD7965D255EDAAC6A4472 /* PacketTunnelProvider.swift */; };
 		DC5226C0347CBDF839D61EEE /* hev-bridge.c in Sources */ = {isa = PBXBuildFile; fileRef = 12C7229EAFBBFD6AA9C5AE3F /* hev-bridge.c */; };
-		DB12DEAE466C151A66B65C92 /* ArmanCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3EB014E6C7A4281F963113D8 /* ArmanCore.framework */; };
-		9E6A06964087B05079FA8699 /* ArmanCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3EB014E6C7A4281F963113D8 /* ArmanCore.framework */; };
-		416B8E7AB34EC8470791E9EC /* ArmanCore.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 3EB014E6C7A4281F963113D8 /* ArmanCore.framework */; settings = {ATTRIBUTES = (CodeSign, ); }; };
+		DB12DEAE466C151A66B65C92 /* ArmanCore.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3EB014E6C7A4281F963113D8 /* ArmanCore.xcframework */; };
+		9E6A06964087B05079FA8699 /* ArmanCore.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3EB014E6C7A4281F963113D8 /* ArmanCore.xcframework */; };
+		416B8E7AB34EC8470791E9EC /* ArmanCore.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 3EB014E6C7A4281F963113D8 /* ArmanCore.xcframework */; settings = {ATTRIBUTES = (CodeSign, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -222,7 +222,7 @@
 			dstPath = "";
 			dstSubfolderSpec = 10;
 			files = (
-				416B8E7AB34EC8470791E9EC /* ArmanCore.framework in Embed Frameworks */,
+				416B8E7AB34EC8470791E9EC /* ArmanCore.xcframework in Embed Frameworks */,
 			);
 			name = "Embed Frameworks";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -432,7 +432,7 @@
 		B73BD7965D255EDAAC6A4472 /* PacketTunnelProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TunnelExtension/PacketTunnelProvider.swift; sourceTree = "<group>"; };
 		12C7229EAFBBFD6AA9C5AE3F /* hev-bridge.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = TunnelExtension/hev-bridge.c; sourceTree = "<group>"; };
 		A569DFB8703FDDC27C3CDAFB /* hev-bridge.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TunnelExtension/hev-bridge.h; sourceTree = "<group>"; };
-		3EB014E6C7A4281F963113D8 /* ArmanCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = Frameworks/ArmanCore.framework; sourceTree = "<group>"; };
+		3EB014E6C7A4281F963113D8 /* ArmanCore.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; path = Frameworks/ArmanCore.xcframework; sourceTree = "<group>"; };
 		95FEAC667C4155091E737E27 /* TunnelExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = TunnelExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		889F8076017056314611F8FD /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = TunnelExtension/Info.plist; sourceTree = "<group>"; };
 		E55BCFFBF107214B396B39BF /* TunnelExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TunnelExtension/TunnelExtension.entitlements; sourceTree = "<group>"; };
@@ -443,7 +443,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				DB12DEAE466C151A66B65C92 /* ArmanCore.framework in Frameworks */,
+				DB12DEAE466C151A66B65C92 /* ArmanCore.xcframework in Frameworks */,
 				78A318202AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -452,7 +452,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				9E6A06964087B05079FA8699 /* ArmanCore.framework in Frameworks */,
+				9E6A06964087B05079FA8699 /* ArmanCore.xcframework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

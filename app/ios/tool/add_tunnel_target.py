@@ -4,7 +4,7 @@ Runner Xcode project (app/ios/Runner.xcodeproj).
 
 The extension is the VPN (ios/TunnelExtension): PacketTunnelProvider.swift,
 the C bridge to hev-socks5-tunnel (app/android/hev-socks5-tunnel, compiled
-into the extension), and the Go core behind ArmanCore.framework (gomobile's
+into the extension), and the Go core behind ArmanCore.xcframework (gomobile's
 build of core/mobile, put in ios/Frameworks by scripts/build-ios.sh). The
 framework is linked by both the Runner and the extension, and embedded in
 the Runner; the extension reaches it through the app's Frameworks folder.
@@ -70,8 +70,8 @@ def file_type(path: str) -> str:
         return "sourcecode.c.h"
     if path.endswith(".swift"):
         return "sourcecode.swift"
-    if path.endswith(".framework"):
-        return "wrapper.framework"
+    if path.endswith(".xcframework"):
+        return "wrapper.xcframework"
     raise ValueError(path)
 
 
@@ -120,10 +120,10 @@ def main() -> None:
             f"lastKnownFileType = {kind}; path = {rel(p)}; sourceTree = \"<group>\"; }};\n"
         )
         refs.append((r, p.name, line))
-    core_ref = uuid("ref ArmanCore.framework")
+    core_ref = uuid("ref ArmanCore.xcframework")
     core_line = (
-        f"\t\t{core_ref} /* ArmanCore.framework */ = {{isa = PBXFileReference; "
-        f"lastKnownFileType = wrapper.framework; path = Frameworks/ArmanCore.framework; "
+        f"\t\t{core_ref} /* ArmanCore.xcframework */ = {{isa = PBXFileReference; "
+        f"lastKnownFileType = wrapper.xcframework; path = Frameworks/ArmanCore.xcframework; "
         f"sourceTree = \"<group>\"; }};\n"
     )
     ext_product = uuid("ref TunnelExtension.appex")
@@ -151,12 +151,12 @@ def main() -> None:
     core_in_ext = uuid("build ArmanCore in TunnelExtension")
     core_embed = uuid("embed ArmanCore")
     builds += (
-        f"\t\t{core_in_runner} /* ArmanCore.framework in Frameworks */ = {{isa = PBXBuildFile; "
-        f"fileRef = {core_ref} /* ArmanCore.framework */; }};\n"
-        f"\t\t{core_in_ext} /* ArmanCore.framework in Frameworks */ = {{isa = PBXBuildFile; "
-        f"fileRef = {core_ref} /* ArmanCore.framework */; }};\n"
-        f"\t\t{core_embed} /* ArmanCore.framework in Embed Frameworks */ = {{isa = PBXBuildFile; "
-        f"fileRef = {core_ref} /* ArmanCore.framework */; settings = {{ATTRIBUTES = (CodeSign, ); }}; }};\n"
+        f"\t\t{core_in_runner} /* ArmanCore.xcframework in Frameworks */ = {{isa = PBXBuildFile; "
+        f"fileRef = {core_ref} /* ArmanCore.xcframework */; }};\n"
+        f"\t\t{core_in_ext} /* ArmanCore.xcframework in Frameworks */ = {{isa = PBXBuildFile; "
+        f"fileRef = {core_ref} /* ArmanCore.xcframework */; }};\n"
+        f"\t\t{core_embed} /* ArmanCore.xcframework in Embed Frameworks */ = {{isa = PBXBuildFile; "
+        f"fileRef = {core_ref} /* ArmanCore.xcframework */; settings = {{ATTRIBUTES = (CodeSign, ); }}; }};\n"
     )
     e.insert_before("/* End PBXBuildFile section */", builds)
 
@@ -178,11 +178,11 @@ def main() -> None:
 
     append_to_phase(
         "97C146EB1CF9000F007C117D",  # the Runner's Frameworks phase
-        f"{core_in_runner} /* ArmanCore.framework in Frameworks */,",
+        f"{core_in_runner} /* ArmanCore.xcframework in Frameworks */,",
     )
     append_to_phase(
         "9705A1C41CF9048500538489",  # the Runner's Embed Frameworks phase
-        f"{core_embed} /* ArmanCore.framework in Embed Frameworks */,",
+        f"{core_embed} /* ArmanCore.xcframework in Embed Frameworks */,",
     )
 
     # ---- the extension's build phases
@@ -209,7 +209,7 @@ def main() -> None:
 \t\t\tisa = PBXFrameworksBuildPhase;
 \t\t\tbuildActionMask = 2147483647;
 \t\t\tfiles = (
-\t\t\t\t{core_in_ext} /* ArmanCore.framework in Frameworks */,
+\t\t\t\t{core_in_ext} /* ArmanCore.xcframework in Frameworks */,
 \t\t\t);
 \t\t\trunOnlyForDeploymentPostprocessing = 0;
 \t\t}};
