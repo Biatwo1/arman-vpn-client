@@ -1,0 +1,35 @@
+name: iPhone IPA
+on:
+  push:
+    branches: [iphone-upstream]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: iphone-build-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  iphone:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: core/go.mod
+          cache-dependency-path: core/go.sum
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.1'
+          channel: stable
+          cache: true
+      - name: Compile and test iPhone client
+        run: bash iphone/build.sh
+        env:
+          APP_BUNDLE_ID: ${{ vars.IPHONE_BUNDLE_ID }}
+          APP_GROUP: ${{ vars.IPHONE_APP_GROUP }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Arman-iPhone
+          path: dist/iphone/*
+          if-no-files-found: error

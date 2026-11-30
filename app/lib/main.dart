@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'app_settings.dart';
 import 'core/android_core.dart';
 import 'core/core_api.dart';
+import 'core/iphone.dart';
 import 'core/core_controller.dart';
 import 'core/updates.dart';
 import 'core/core_process.dart';
@@ -21,6 +22,7 @@ import 'ui/app.dart';
 Future<void> main(List<String> args) async {
   WidgetsFlutterBinding.ensureInitialized();
   if (Platform.isAndroid) return runAndroid();
+  if (Platform.isIOS) return runIPhone();
   final dataDir = CoreLocator.dataDir(args);
   final settings = await AppSettings.load(dataDir);
   final process = CoreProcess(
@@ -98,4 +100,29 @@ Future<void> runAndroid() async {
   );
   Updates.start(core, settings);
   runApp(VpnApp(core: core, settings: settings));
+}
+
+Future<void> runIPhone() async {
+  try {
+    final dir = await IPhoneCore.channel.invokeMethod<String>('directory');
+    if (dir == null) throw StateError('无法访问共享数据目录');
+    final settings = await AppSettings.load(dir);
+    if (settings.firstRun) {
+      settings.firstRunRegion = AppSettings.regionForCountries([
+        WidgetsBinding.instance.platformDispatcher.locale.countryCode,
+      ]);
+    }
+    IPhoneCore.mode.value = await IPhoneCore.channel.invokeMethod<String>('mode') ?? 'vpn';
+    final core = CoreController(IPhoneCore(dir).connect,
+      turnOn: IPhoneCore.setOn, reconnectAfterPower: true)..start();
+    AppLifecycleListener(onResume: () => core.refresh(), onShow: () => core.onScreen = true,
+      onHide: () => core.onScreen = false);
+    Updates.start(core, settings);
+    runApp(VpnApp(core: core, settings: settings));
+  } catch (error) {
+    runApp(MaterialApp(home: Scaffold(body: SafeArea(child: Padding(
+      padding: const EdgeInsets.all(24),
+      child: SelectableText('Arman VPN\n\n${error is PlatformException ? error.message : error}'),
+    )))));
+  }
 }

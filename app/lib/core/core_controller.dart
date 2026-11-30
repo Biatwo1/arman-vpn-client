@@ -17,6 +17,7 @@ class CoreController extends ChangeNotifier {
     this.moveStoppedCore,
     this.retryStoppedCore,
     this.turnOn,
+    this.reconnectAfterPower = false,
     this.tunService,
   });
 
@@ -31,6 +32,9 @@ class CoreController extends ChangeNotifier {
   /// Turns the proxy on or off where the app has a switch for the whole
   /// proxy (Android, which has no system proxy); null elsewhere.
   final Future<void> Function(bool on)? turnOn;
+
+  /// On iOS a different process owns the API after a power transition.
+  final bool reconnectAfterPower;
 
   /// Moves a core that could not start to another API port (it edits the
   /// core's config.json, since the core is not there to ask); null where
@@ -247,6 +251,10 @@ class CoreController extends ChangeNotifier {
     notifyListeners();
     try {
       await (turnOn ?? _require().setPower)(on);
+      if (reconnectAfterPower) {
+        _lost(const CoreUnavailable(CoreProblem.starting));
+        return;
+      }
       final api = _require();
       for (var i = 0; i < 20; i++) {
         final next = await api.status();

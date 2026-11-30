@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 
 import '../app_settings.dart';
 import '../core/android_core.dart';
+import '../core/iphone.dart';
 import '../core/core_controller.dart';
 import '../core/updates.dart';
 import '../core/models.dart';
@@ -1197,7 +1198,8 @@ class _PhoneHome extends StatelessWidget {
         : status.exit?.ipv4.isNotEmpty == true
         ? status.exit!.ipv4
         : status.exit?.ipv6 ?? '';
-    final proxyOnly = Platform.isAndroid && AndroidCore.mode.value == 'proxy';
+    final proxyOnly = (Platform.isAndroid && AndroidCore.mode.value == 'proxy') ||
+        (Platform.isIOS && IPhoneCore.mode.value == 'proxy');
     final accent = !on
         ? p.idle
         : confirming

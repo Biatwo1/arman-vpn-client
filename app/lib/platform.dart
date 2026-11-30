@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'core/android_core.dart';
+import 'core/iphone.dart';
 import 'desktop/desktop_bridge.dart';
 
 /// Opens [url] in the system's handler: the browser, or the app for a
@@ -8,6 +9,9 @@ import 'desktop/desktop_bridge.dart';
 /// no browser). On Windows the runner opens it through the shell and
 /// accepts only http and https links.
 Future<bool> openUrl(String url) async {
+  if (Platform.isIOS) {
+    return await IPhoneCore.channel.invokeMethod<bool>('open', {'url': url}) ?? false;
+  }
   if (Platform.isAndroid) {
     return AndroidCore.openUrl(url);
   } else if (Platform.isWindows) {

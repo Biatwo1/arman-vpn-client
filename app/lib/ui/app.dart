@@ -282,7 +282,7 @@ class _ShellState extends State<Shell> {
       // Android (a phone, or a tablet in either orientation) and a narrow
       // window: the phone layout, Home and Settings. The computer layout
       // offers computer-only choices, such as Windows' system proxy.
-      if (Platform.isAndroid || MediaQuery.sizeOf(context).width < 640) {
+      if (Platform.isAndroid || Platform.isIOS || MediaQuery.sizeOf(context).width < 640) {
         return MobileShell(
           core: core,
           settings: widget.settings,

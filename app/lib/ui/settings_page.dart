@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import '../app_settings.dart';
 import '../core/android_core.dart';
+import '../core/iphone.dart';
 import '../core/core_api.dart';
 import '../core/core_controller.dart';
 import '../core/models.dart';
@@ -121,7 +122,7 @@ List<(String, List<SettingsEntry>)> settingsGroups(
       (SettingsSection.usage, Icons.data_usage_rounded, l.dataUsage),
       // The app's port and the web dashboard: computers only; last of all,
       // after the logs the computer's list adds.
-      if (!Platform.isAndroid)
+      if (!Platform.isAndroid && !Platform.isIOS)
         (SettingsSection.advanced, Icons.build_outlined, l.sectionAdvanced),
     ],
   ),
@@ -142,7 +143,7 @@ bool settingOnThisPlatform(AppLocalizations l, String name) {
   final androidOnly = {
     l.showAppModeSwitch,
     l.speedInNotification,
-    l.connectionMode,
+    if (!Platform.isIOS) l.connectionMode,
     l.bypassApps,
   };
   if (!computer && computerOnly.contains(name)) return false;
@@ -394,7 +395,7 @@ class _SettingsPageState extends State<SettingsPage> {
   /// most of its speakers want (Persian: Iran, Chinese: China, Russian: Russia).
   Future<void> _pickLanguage(String language) async {
     widget.settings.update(language: language);
-    if (Platform.isAndroid) return;
+    if (Platform.isAndroid || Platform.isIOS) return;
     final region = AppSettings.regionForLanguage(language);
     if (region == null ||
         (_bool(['routing', 'enabled']) &&
@@ -649,7 +650,7 @@ class _SettingsPageState extends State<SettingsPage> {
             (ThemeMode.dark, l.themeDark, null),
           ],
         ),
-        if (!Platform.isAndroid)
+        if (!Platform.isAndroid && !Platform.isIOS)
           _Choice<CloseAction>(
             icon: Icons.close_rounded,
             title: l.closeBehavior,
@@ -814,7 +815,7 @@ class _SettingsPageState extends State<SettingsPage> {
                   // phone's VPN 1500, the computer's TUN 9000.
                   value: switch (_get(['tun', 'mtu'])) {
                     final num n when n > 0 => '${n.toInt()}',
-                    _ => Platform.isAndroid ? '1500' : '9000',
+                    _ => (Platform.isAndroid || Platform.isIOS) ? '1500' : '9000',
                   },
                   validator: (v) {
                     final n = int.tryParse(v.trim());
@@ -829,7 +830,7 @@ class _SettingsPageState extends State<SettingsPage> {
                 ),
               ),
               // The phone never sleeps (the core turns it off there).
-              if (!Platform.isAndroid) _sleepChoice(l),
+              if (!Platform.isAndroid && !Platform.isIOS) _sleepChoice(l),
             ],
           ),
         ),
@@ -840,15 +841,15 @@ class _SettingsPageState extends State<SettingsPage> {
           icon: Icons.computer_rounded,
           child: Column(
             children: [
-              if (Platform.isAndroid)
+              if (Platform.isAndroid || Platform.isIOS)
                 ValueListenableBuilder(
-                  valueListenable: AndroidCore.mode,
+                  valueListenable: Platform.isIOS ? IPhoneCore.mode : AndroidCore.mode,
                   builder: (context, mode, _) => _Choice<String>(
                     icon: Icons.vpn_lock_outlined,
                     title: l.connectionMode,
                     value: mode,
                     onChanged: (v) =>
-                        runShowingErrors(context, () => AndroidCore.setMode(v)),
+                        runShowingErrors(context, () => Platform.isIOS ? IPhoneCore.setMode(v) : AndroidCore.setMode(v)),
                     options: [
                       ('vpn', l.modeVpn, null),
                       ('proxy', l.modeProxyOnly, null),

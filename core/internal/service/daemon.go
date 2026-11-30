@@ -626,7 +626,7 @@ var (
 // connection by connection. The phone reports its own (NetworkChanged), and
 // where the networks cannot be read (macOS) nothing is watched.
 func (d *Daemon) watchNetwork() {
-	if runtime.GOOS == "android" {
+	if runtime.GOOS == "android" || runtime.GOOS == "ios" {
 		return
 	}
 	last, ok := networkNow()

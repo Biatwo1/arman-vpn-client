@@ -9,6 +9,7 @@ import 'package:webview_windows/webview_windows.dart' as ww;
 
 import '../app_settings.dart';
 import '../core/android_core.dart';
+import '../core/iphone.dart';
 import '../core/core_api.dart';
 import '../core/core_controller.dart';
 import '../desktop/desktop_bridge.dart';
@@ -20,7 +21,7 @@ import 'widgets.dart';
 /// (WebView2 on Windows, the system WebView on Android, WKWebView on
 /// macOS).
 bool get browserSignInSupported =>
-    Platform.isWindows || Platform.isAndroid || Platform.isMacOS;
+    Platform.isWindows || Platform.isAndroid || Platform.isMacOS || Platform.isIOS;
 
 /// The Windows browser views share one WebView2 environment, made once per
 /// run of the app with the sign-in proxy it is given then; the core is
@@ -72,7 +73,7 @@ String _loginUrl(String email) => Uri.https('accounts.firefox.com', '/', {
 /// to what looks like Firefox.
 String get _userAgent => Platform.isAndroid
     ? 'Mozilla/5.0 (Android 14; Mobile; rv:145.0) Gecko/145.0 Firefox/145.0'
-    : Platform.isMacOS
+    : (Platform.isMacOS || Platform.isIOS)
     ? 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:145.0) '
           'Gecko/20100101 Firefox/145.0'
     : 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:145.0) '
@@ -84,6 +85,9 @@ String get _userAgent => Platform.isAndroid
 /// connects by itself.
 Future<bool> _setViewProxy(String? address) async {
   try {
+    if (Platform.isIOS) {
+      return await IPhoneCore.channel.invokeMethod<bool>('webProxy', {'address': address}) ?? false;
+    }
     return Platform.isAndroid
         ? await AndroidCore.setWebViewProxy(address)
         : await DesktopBridge.setWebViewProxy(address);
@@ -347,6 +351,12 @@ class _BrowserSignInPageState extends State<BrowserSignInPage> {
         wf.NavigationDelegate(
           // Injected twice: early, and again for pages whose start was
           // missed; the hook installs itself only once.
+          onNavigationRequest: (request) {
+            if (!Platform.isIOS || !request.isMainFrame) return wf.NavigationDecision.navigate;
+            final uri = Uri.tryParse(request.url);
+            return uri?.scheme == 'https' && const {'accounts.firefox.com', 'accounts.mozilla.org'}.contains(uri?.host)
+                ? wf.NavigationDecision.navigate : wf.NavigationDecision.prevent;
+          },
           onPageStarted: (_) => c.runJavaScript(hook),
           onPageFinished: (_) {
             c.runJavaScript(hook);

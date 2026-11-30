@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import '../core/android_core.dart';
+import '../core/iphone.dart';
 import '../core/core_api.dart';
 import '../core/core_controller.dart';
 import '../core/models.dart';
@@ -81,6 +82,9 @@ class BackupMenuButton extends StatelessWidget {
   /// user backed out.
   static Future<String?> _save(String name, Uint8List bytes) async {
     try {
+      if (Platform.isIOS) {
+        return await IPhoneCore.channel.invokeMethod<String>('export', {'name': name, 'bytes': bytes});
+      }
       if (Platform.isAndroid) return await AndroidCore.saveFile(name, bytes);
       final location = await getSaveLocation(
         suggestedName: name,

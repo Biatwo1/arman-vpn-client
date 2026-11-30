@@ -273,7 +273,7 @@ class _SettingsListState extends State<_SettingsList> {
       SettingsSection.relay,
       SettingsSection.fragment,
       SettingsSection.upstreamProxy,
-      if (!Platform.isAndroid) SettingsSection.advanced,
+      if (!Platform.isAndroid && !Platform.isIOS) SettingsSection.advanced,
     };
     // The sections' own settings, when something was typed: each one under
     // the section that holds it, so one tap opens it.
@@ -343,7 +343,7 @@ class _SettingsListState extends State<_SettingsList> {
           ),
           // The app's port and the web dashboard: computers only (a narrow
           // window shows this layout too); last of all.
-          if (!Platform.isAndroid)
+          if (!Platform.isAndroid && !Platform.isIOS)
             section(
               SettingsSection.advanced,
               Icons.build_outlined,
