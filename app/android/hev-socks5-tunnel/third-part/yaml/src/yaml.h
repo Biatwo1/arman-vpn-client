@@ -11,6 +11,23 @@
 #ifndef YAML_H
 #define YAML_H
 
+/* The version this vendored source tree is; upstream libyaml defines these
+ * here itself — this fork left them to the build, which Xcode cannot pass
+ * with the quotes the string one needs (it strips them), so they are back,
+ * under #ifndef for builds that do pass them (the Android one). */
+#ifndef YAML_VERSION_MAJOR
+#define YAML_VERSION_MAJOR 0
+#endif
+#ifndef YAML_VERSION_MINOR
+#define YAML_VERSION_MINOR 2
+#endif
+#ifndef YAML_VERSION_PATCH
+#define YAML_VERSION_PATCH 5
+#endif
+#ifndef YAML_VERSION_STRING
+#define YAML_VERSION_STRING "0.2.5"
+#endif
+
 #ifdef __cplusplus
 extern "C" {
 #endif

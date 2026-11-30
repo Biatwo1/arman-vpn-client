@@ -347,10 +347,6 @@ def main() -> None:
 \t\t\t\t\t"CONFIG_MEMALLOC_SLICE_MAX_SIZE=4096",
 \t\t\t\t\t"CONFIG_MEMALLOC_SLICE_MAX_COUNT=1000",
 \t\t\t\t\t"CONFIG_SCHED_CLOCK=CLOCK_NONE",
-\t\t\t\t\t"YAML_VERSION_MAJOR=0",
-\t\t\t\t\t"YAML_VERSION_MINOR=2",
-\t\t\t\t\t"YAML_VERSION_PATCH=5",
-\t\t\t\t\t"YAML_VERSION_STRING=\\"0.2.5\\"",
 \t\t\t\t\t"$(inherited)",
 \t\t\t\t);
 \t\t\t\tGENERATE_INFOPLIST_FILE = NO;
