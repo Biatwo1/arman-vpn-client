@@ -324,7 +324,7 @@ def main() -> None:
     )
 
     # ---- the extension's build configurations
-    common = f"""\t\t\t\tCLANG_ENABLE_MODULES = YES;
+    common = f"""\t\t\t\tCLANG_ENABLE_MODULES = NO;
 \t\t\t\t"CODE_SIGN_ENTITLEMENTS" = TunnelExtension/TunnelExtension.entitlements;
 \t\t\t\tCODE_SIGN_STYLE = Automatic;
 \t\t\t\tCURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
