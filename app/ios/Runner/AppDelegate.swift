@@ -87,11 +87,13 @@ class AppDelegate: FlutterAppDelegate {
             result("the app group is missing (the app was signed without it)")
             return
         }
-        do {
-            try MobileStart(dir, false)
+        // MobileStart is the C form gobind generates: the error comes out as
+        // its third argument, not as a Swift throw.
+        var startError: NSError?
+        if MobileStart(dir, false, &startError) {
             result(nil)
-        } catch {
-            result("\(error)")
+        } else {
+            result(startError.map { "\($0)" } ?? "the core did not start")
         }
     }
 
@@ -139,7 +141,8 @@ class AppDelegate: FlutterAppDelegate {
             Vpn.turnOff {
                 // The UI keeps talking to a core: start this process's own.
                 if let dir = self.dataDir() {
-                    try? MobileStart(dir, false)
+                    var startError: NSError?
+                    _ = MobileStart(dir, false, &startError)
                 }
                 result(nil)
             }
@@ -179,7 +182,7 @@ class AppDelegate: FlutterAppDelegate {
     /// when the user backs out. Read to the end: the picker's reported size
     /// can be wrong for a file it saved itself.
     private func openFile(_ result: @escaping FlutterResult) {
-        pendingOpen?.result(nil)
+        pendingOpen?(nil)
         pendingOpen = result
         let picker = UIDocumentPickerViewController(
             forOpeningContentTypes: [UTType.zip, UTType.data], asCopy: true)
@@ -232,7 +235,7 @@ extension AppDelegate: UIDocumentPickerDelegate {
     func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) {
         pendingSave?.result(nil)
         pendingSave = nil
-        pendingOpen?.result(nil)
+        pendingOpen?(nil)
         pendingOpen = nil
     }
 }

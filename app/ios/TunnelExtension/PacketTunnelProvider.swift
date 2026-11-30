@@ -56,12 +56,25 @@ class PacketTunnelProvider: NEPacketTunnelProvider {
         let dataDir = try self.dataDir()
         // The core, in this process, with the proxy on: it keeps the
         // connection to Mozilla, which iOS keeps alive with the extension.
-        try MobileStart(dataDir, true)
+        // MobileStart and MobileTunConfig are the C forms gobind
+        // generates: their errors come out as the last argument, not as
+        // Swift throws.
+        var startError: NSError?
+        if !MobileStart(dataDir, true, &startError) {
+            if let startError = startError {
+                throw startError
+            }
+            throw ProviderError.engine("the core did not start")
+        }
 
         // The VPN's interface: tun.mtu when the user set one, else ours.
         var mtu = MobileTunMTU()
         if mtu <= 0 { mtu = 1500 }
-        let config = try MobileTunConfig(mtu)
+        var configError: NSError?
+        let config = MobileTunConfig(mtu, &configError)
+        if let configError = configError {
+            throw configError
+        }
 
         // The tunnel fd the engine works on: one end of a datagram
         // socketpair, in the utun protocol's form (a 4-byte address family
