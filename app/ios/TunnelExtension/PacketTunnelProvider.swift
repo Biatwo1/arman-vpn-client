@@ -33,7 +33,7 @@ class PacketTunnelProvider: NEPacketTunnelProvider {
     // MARK: - The VPN's life
 
     override func startTunnel(
-        options: [String: AnyObject],
+        options: [String: NSObject]? = nil,
         completionHandler: @escaping (Error?) -> Void
     ) {
         do { try start() } catch {
@@ -45,7 +45,7 @@ class PacketTunnelProvider: NEPacketTunnelProvider {
     }
 
     override func stopTunnel(
-        reason: NEProviderStopReason,
+        with reason: NEProviderStopReason,
         completionHandler: @escaping () -> Void
     ) {
         teardown()
@@ -122,13 +122,15 @@ class PacketTunnelProvider: NEPacketTunnelProvider {
 
         let v4 = NEIPv4Settings(addresses: ["172.19.0.1"], subnetMasks: ["255.255.255.252"])
         v4.includedRoutes = [NEIPv4Route.default()]
-        v4.mtu = NSNumber(value: mtu)
         settings.ipv4Settings = v4
 
         let v6 = NEIPv6Settings(addresses: ["fdfe:dcba:9876::1"], networkPrefixLengths: [126])
         v6.includedRoutes = [NEIPv6Route.default()]
-        v6.mtu = NSNumber(value: mtu)
         settings.ipv6Settings = v6
+
+        // The interface's MTU (NEPacketTunnelNetworkSettings', not the
+        // address settings').
+        settings.mtu = NSNumber(value: mtu)
 
         // DNS sent into the tunnel the engine answers with addresses that
         // stand for names (the mapped DNS, tun2socks.yml's mapdns).
@@ -154,12 +156,13 @@ class PacketTunnelProvider: NEPacketTunnelProvider {
     /// The device's packets, into the engine's socket (the utun protocol:
     /// the packet's address family as a 4-byte header).
     private func readPackets() {
-        packetFlow.readPackets { [weak self] packets in
+        packetFlow.readPackets { [weak self] packets, protocols in
             guard let self, self.started else { return }
             for packet in packets {
                 guard !packet.isEmpty else { continue }
                 var frame = Data(count: 4 + packet.count)
-                let family: UInt32 = (packet[0] >> 4) == 6 ? AF_INET6 : AF_INET
+                let family: UInt32 = (packet[0] >> 4) == 6
+                    ? UInt32(AF_INET6) : UInt32(AF_INET)
                 withUnsafeBytes(of: family.bigEndian) {
                     frame.replaceSubrange(0..<4, with: $0)
                 }
@@ -180,8 +183,9 @@ class PacketTunnelProvider: NEPacketTunnelProvider {
             while self.started {
                 let n = recv(self.engineSocket, &buffer, buffer.count, 0)
                 if n <= 4 { continue }  // an empty or closed read; keep on.
-                let family = (buffer[0] << 24 | buffer[1] << 16 | buffer[2] << 8 | buffer[3])
-                let protocolFamily = family == AF_INET6 ? AF_INET6 : AF_INET
+                let family = UInt32(buffer[0]) << 24 | UInt32(buffer[1]) << 16
+                    | UInt32(buffer[2]) << 8 | UInt32(buffer[3])
+                let protocolFamily: Int32 = family == UInt32(AF_INET6) ? AF_INET6 : AF_INET
                 let packet = Data(buffer[4..<n])
                 self.packetFlow.writePackets([packet], withProtocols: [NSNumber(value: protocolFamily)])
             }
@@ -209,10 +213,10 @@ class PacketTunnelProvider: NEPacketTunnelProvider {
     /// none of it.
     private func watchEngine() {
         let timer = DispatchSource.makeTimerSource(queue: DispatchQueue(label: "watch"))
-        timer.schedule(repeating: .seconds(3))
+        timer.schedule(deadline: .now(), repeating: .seconds(3))
         timer.setEventHandler { [weak self] in
             guard let self, self.started else { return }
-            if !MobileRunning() || !MobileIsOn() || !hev_bridge_running() {
+            if !MobileRunning() || !MobileIsOn() || hev_bridge_running() == 0 {
                 self.cancelTunnelWithError(ProviderError.engine("the tunnel ended"))
                 return
             }
