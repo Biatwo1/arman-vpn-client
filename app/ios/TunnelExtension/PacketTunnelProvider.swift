@@ -168,7 +168,7 @@ class PacketTunnelProvider: NEPacketTunnelProvider {
                 }
                 frame.replaceSubrange(4..., with: packet)
                 frame.withUnsafeBytes { raw in
-                    _ = send(self.engineSocket, raw.bindMemory(to: CChar.self, capacity: raw.count), raw.count, 0)
+                    _ = send(self.engineSocket, raw.baseAddress, raw.count, 0)
                 }
             }
             self.readPackets()
