@@ -13,7 +13,8 @@ class IPhoneCore {
 
   Future<CoreApi> connect() async {
     try {
-      final address = await channel.invokeMethod<String>('endpoint')
+      final address = await channel
+          .invokeMethod<String>('endpoint')
           .timeout(const Duration(seconds: 12));
       if (address == null || address.isEmpty) {
         throw const CoreUnavailable(CoreProblem.starting);

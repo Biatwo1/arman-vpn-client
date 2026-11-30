@@ -16,6 +16,8 @@ const appVersion = String.fromEnvironment('APP_VERSION', defaultValue: '0.0.0');
 /// The GitHub repository, "owner/name", for the source link and the update
 /// check.
 const githubRepo = 'armanlife/arman-vpn-client';
+const iphoneRepo = String.fromEnvironment('IPHONE_REPO', defaultValue: 'Biatwo1/arman-vpn-client');
+const iphoneBuild = int.fromEnvironment('IPHONE_RUN');
 
 /// The update manifest and its mirror. A build may name others
 /// (--dart-define=UPDATE_MANIFEST_URL=..., UPDATE_MANIFEST_MIRROR=...) to
@@ -92,6 +94,20 @@ Future<Release?> checkForUpdate({
   final offline = <Exception>[];
   try {
     final system = os ?? Platform.operatingSystem;
+    if (system == 'ios') {
+      final url = 'https://api.github.com/repos/$iphoneRepo/actions/runs'
+          '?branch=iphone-upstream&status=success&per_page=25';
+      final (status, body) = await _get(client, url);
+      if (status != 200) throw HttpException('GitHub HTTP $status');
+      final runs = (jsonDecode(body) as Map<String, dynamic>)['workflow_runs'] as List;
+      for (final entry in runs.whereType<Map<String, dynamic>>()) {
+        if (entry['path'] != '.github/workflows/iphone.yml') continue;
+        final id = entry['id'] as int;
+        if (id <= iphoneBuild) return null;
+        return Release('#${entry['run_number']}', 'https://github.com/$iphoneRepo/actions/runs/$id');
+      }
+      return null;
+    }
     var metadata = await _updateMetadata(
       client,
       manifestUrl ?? (srv.isEmpty ? updateManifestUrl : '$srv/$updatesFile'),

@@ -215,6 +215,7 @@ abstract final class Updates {
   /// the start (automatic updates), the one the user asked for once it is
   /// downloaded, and a version found downloads by itself.
   static void _onStatus() {
+    if (Platform.isIOS) return;
     final core = _core, settings = _settings;
     final update = core?.status?.update;
     if (core == null || settings == null || update == null) return;
@@ -255,6 +256,7 @@ abstract final class Updates {
 
   /// With automatic updates, downloads the version found (once per run).
   static void _downloadInBackground() {
+    if (Platform.isIOS) return;
     final core = _core, settings = _settings;
     final release = available.value;
     final update = core?.status?.update;

@@ -13,6 +13,7 @@ export BUILD_NUMBER="$(sed -nE 's/^version: [^+]+\+([0-9]+).*/\1/p' app/pubspec.
 flutter create --no-pub --platforms=ios --project-name arman_vpn "$tmp/template"
 mkdir -p app/ios
 cp -R "$tmp/template/ios/." app/ios/
+swift iphone/icons.swift
 native="$root/app/ios/Native"
 mkdir -p "$native" dist/iphone
 sdk="$(xcrun --sdk iphoneos --show-sdk-path)"
@@ -26,12 +27,16 @@ mkdir "$tmp/hev"
 tar -xf "$tmp/hev.tar.xz" -C "$tmp/hev" --strip-components=1
 (cd "$tmp/hev" && make -s -j4 CC="$clang" PP="$clang" CFLAGS="$ARCH_FLAGS" static &&     xcrun libtool -static -o "$native/libHev.a" bin/libhev-socks5-tunnel.a third-part/{lwip/bin/liblwip,yaml/bin/libyaml,hev-task-system/bin/libhev-task-system}.a)
 cp "$tmp/hev/src/hev-main.h" "$native/"
+# Exercise HEV's Apple packet framing and mapped DNS without a VPN profile.
+(cd "$tmp/hev" && make -s clean && make -s -j4 CC=clang PP=clang static &&
+    xcrun clang -dynamiclib -Wl,-all_load -o "$tmp/libHevTest.dylib" bin/libhev-socks5-tunnel.a third-part/{lwip/bin/liblwip,yaml/bin/libyaml,hev-task-system/bin/libhev-task-system}.a)
+python3 iphone/test_packet.py "$tmp/libHevTest.dylib"
 cp iphone/{Shared,PacketTunnel,Host}.swift "$native/"
 cp iphone/Extension-Bridge.h "$native/"
 # Some runner images install the CocoaPods gems using Homebrew's private Ruby.
 ruby -rxcodeproj -e 'puts Xcodeproj::VERSION' || gem install --user-install --no-document xcodeproj -v 1.27.0
 ruby iphone/project.rb
-(cd app && flutter pub get && flutter test && flutter build ios --release --no-codesign --dart-define=APP_VERSION="$APP_VERSION")
+(cd app && flutter pub get && flutter test && flutter build ios --release --no-codesign --dart-define=APP_VERSION="$APP_VERSION" --dart-define=IPHONE_RUN="${GITHUB_RUN_ID:-0}" --dart-define=IPHONE_REPO="${GITHUB_REPOSITORY:-Biatwo1/arman-vpn-client}")
 mkdir -p "$tmp/package/Payload"
 ditto app/build/ios/iphoneos/Runner.app "$tmp/package/Payload/Runner.app"
 (cd "$tmp/package" && /usr/bin/zip -qry "$root/dist/iphone/Arman-iPhone-unsigned.ipa" Payload)

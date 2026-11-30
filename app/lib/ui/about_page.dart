@@ -81,7 +81,8 @@ class _AboutPageState extends State<AboutPage> {
     final muted = theme.textTheme.bodySmall?.copyWith(
       color: theme.colorScheme.onSurfaceVariant,
     );
-    final github = githubRepo.isEmpty ? '' : 'https://github.com/$githubRepo';
+    final github = Platform.isIOS ? 'https://github.com/$iphoneRepo/tree/iphone-upstream'
+        : githubRepo.isEmpty ? '' : 'https://github.com/$githubRepo';
     return ListView(
       padding: pagePadding(context),
       children: [
@@ -252,7 +253,7 @@ class _UpdateAction extends StatelessWidget {
               label: Text(label),
             ),
           );
-      if (update == null) {
+      if (Platform.isIOS || update == null) {
         return release.url.isEmpty
             ? const SizedBox.shrink()
             : button(
