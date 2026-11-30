@@ -1,6 +1,7 @@
 """Send a real DNS query through HEV using the same Darwin framing as PacketTunnel."""
 import ctypes
 import ipaddress
+from pathlib import Path
 import socket
 import struct
 import sys
@@ -10,17 +11,7 @@ engine = ctypes.CDLL(sys.argv[1])
 engine.hev_socks5_tunnel_main_from_str.argtypes = [ctypes.c_char_p, ctypes.c_uint, ctypes.c_int]
 engine.hev_socks5_tunnel_quit.argtypes = []
 engine.hev_socks5_tunnel_quit.restype = None
-config = b"""tunnel:
-  mtu: 1500
-socks5:
-  address: 127.0.0.1
-  port: 10800
-mapdns:
-  address: 172.19.0.2
-  port: 53
-  network: 198.18.0.0
-  netmask: 255.254.0.0
-"""
+config = Path(sys.argv[2]).read_bytes()
 dns = struct.pack("!6H", 0x6711, 0x100, 1, 0, 0, 0) + b"\x07example\x03org\0\0\1\0\1"
 udp = struct.pack("!4H", 45100, 53, 8 + len(dns), 0) + dns
 src, dst = map(socket.inet_aton, ("172.19.0.1", "172.19.0.2"))
