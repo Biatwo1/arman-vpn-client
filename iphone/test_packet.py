@@ -44,9 +44,13 @@ with device, tunnel:
                 response = device.recv(65539)
             except TimeoutError:
                 continue
-            assert response[:4] == family
+            # lwIP also sends IPv6 neighbor discovery on its new link.
+            if response[:4] == struct.pack("!I", socket.AF_INET6):
+                assert len(response) >= 44 and response[4] >> 4 == 6, response[:48].hex()
+                continue
+            assert response[:4] == family, response[:48].hex()
             packet = response[4:]
-            assert packet[12:20] == dst + src and packet[9] == 17
+            assert packet[12:20] == dst + src and packet[9] == 17, packet[:32].hex()
             offset = (packet[0] & 15) * 4
             assert struct.unpack_from("!2H", packet, offset) == (53, 45100)
             answer = packet[offset + 8:]

@@ -51,6 +51,8 @@ plist.write_to_path({
     b['OTHER_LDFLAGS'] = ['$(inherited)', '"$(SRCROOT)/Native/libArman.a"',
       '-framework','Security','-framework','CoreFoundation','-framework','SystemConfiguration','-lresolv','-lz']
     next if host
+    b['PRODUCT_NAME'] = 'PacketTunnel'
+    b['PRODUCT_MODULE_NAME'] = 'PacketTunnel'
     b['OTHER_LDFLAGS'] << '"$(SRCROOT)/Native/libHev.a"'
     b['SWIFT_OBJC_BRIDGING_HEADER'] = 'Native/Extension-Bridge.h'
     b['INFOPLIST_FILE'] = 'Native/Tunnel.plist'
