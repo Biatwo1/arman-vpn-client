@@ -1,0 +1,1670 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 54;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */ = {isa = PBXBuildFile; fileRef = 1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */; };
+		331C808B294A63AB00263BE5 /* RunnerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 331C807B294A618700263BE5 /* RunnerTests.swift */; };
+		3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */; };
+		74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74858FAE1ED2DC5600515810 /* AppDelegate.swift */; };
+		7884E8682EC3CC0700C636F2 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7884E8672EC3CC0400C636F2 /* SceneDelegate.swift */; };
+		78A318202AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage in Frameworks */ = {isa = PBXBuildFile; productRef = 78A3181F2AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage */; };
+		97C146FC1CF9000F007C117D /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FA1CF9000F007C117D /* Main.storyboard */; };
+		97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FD1CF9000F007C117D /* Assets.xcassets */; };
+		97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */; };
+		E56CCE9B3B4F7CF43D0B27B8 /* hev-rbtree.c in Sources */ = {isa = PBXBuildFile; fileRef = 18ECB9BA3B6F24818D918E17 /* hev-rbtree.c */; };
+		20AA38816B20CB9049A30E04 /* hev-socks5-authenticator.c in Sources */ = {isa = PBXBuildFile; fileRef = 150749F2EA527E8682F99862 /* hev-socks5-authenticator.c */; };
+		AD8F2BDAFE21FDDB1068784E /* hev-socks5-client-tcp.c in Sources */ = {isa = PBXBuildFile; fileRef = 01670995606B7BB65D967AA9 /* hev-socks5-client-tcp.c */; };
+		48AF72836940818A828DD2EE /* hev-socks5-client-udp.c in Sources */ = {isa = PBXBuildFile; fileRef = 04C4E0EFED8106571EEC4C90 /* hev-socks5-client-udp.c */; };
+		BBDE69325344B3BA421574FF /* hev-socks5-client.c in Sources */ = {isa = PBXBuildFile; fileRef = 2CB8BCF13E1B7FC8564D8A3E /* hev-socks5-client.c */; };
+		B21AC6CBFC36558D51F37523 /* hev-socks5-logger.c in Sources */ = {isa = PBXBuildFile; fileRef = 178E674E1FCCC9E70E25A641 /* hev-socks5-logger.c */; };
+		8A7542A2345089E02DCB60F5 /* hev-socks5-misc.c in Sources */ = {isa = PBXBuildFile; fileRef = 2A1E3DF475BC58A2CE27ACA7 /* hev-socks5-misc.c */; };
+		4ACE449745D80DD79F31BDFB /* hev-socks5-server.c in Sources */ = {isa = PBXBuildFile; fileRef = E67051059E6B8A26901D06AF /* hev-socks5-server.c */; };
+		2089CEA7CF1F4A6C114D40F3 /* hev-socks5-tcp.c in Sources */ = {isa = PBXBuildFile; fileRef = ACA15F23D79BEFBCDD6A65D2 /* hev-socks5-tcp.c */; };
+		5D000D5858DE5BEA5F783710 /* hev-socks5-udp.c in Sources */ = {isa = PBXBuildFile; fileRef = 6D4D9CC71CAC0FF588584444 /* hev-socks5-udp.c */; };
+		FAC6274674A5C3EE4C845275 /* hev-socks5-user.c in Sources */ = {isa = PBXBuildFile; fileRef = 98C7B7F3DB258A2FB11978E7 /* hev-socks5-user.c */; };
+		335FBCADD361D6B0F05B19C7 /* hev-socks5.c in Sources */ = {isa = PBXBuildFile; fileRef = 519C4DC366C1DC8D2095CA61 /* hev-socks5.c */; };
+		0D5FB6188B3F046B43A24A2C /* hev-config.c in Sources */ = {isa = PBXBuildFile; fileRef = 9219AC02D6A79BD487B02106 /* hev-config.c */; };
+		37946B7D70DC563E149A2596 /* hev-main.c in Sources */ = {isa = PBXBuildFile; fileRef = 95036758F00849570C4C383B /* hev-main.c */; };
+		7D5FBD3F7B8F9BD9F64ACE09 /* hev-mapped-dns.c in Sources */ = {isa = PBXBuildFile; fileRef = E5E86D3962412E964A141913 /* hev-mapped-dns.c */; };
+		3C74B8D324878C2FFA0391DE /* hev-socks5-session-tcp.c in Sources */ = {isa = PBXBuildFile; fileRef = B758CABD28998EA536636FE4 /* hev-socks5-session-tcp.c */; };
+		0E94B24C8F40803D99495225 /* hev-socks5-session-udp.c in Sources */ = {isa = PBXBuildFile; fileRef = A64221FCFC2D90E1E6518994 /* hev-socks5-session-udp.c */; };
+		D558B2B56B7B5DF2ED37BC86 /* hev-socks5-session.c in Sources */ = {isa = PBXBuildFile; fileRef = 12E14A0A934ACB34DB92AABF /* hev-socks5-session.c */; };
+		40A1FD220609A7E1EC0FB343 /* hev-socks5-tunnel.c in Sources */ = {isa = PBXBuildFile; fileRef = DB76C62188E56A64CB9DBBD8 /* hev-socks5-tunnel.c */; };
+		8FBEC7803EACF25E51608685 /* hev-tunnel-freebsd.c in Sources */ = {isa = PBXBuildFile; fileRef = ACD35D4D24E0E3C533BE8ACF /* hev-tunnel-freebsd.c */; };
+		838EDE6CB1FFA9937688027D /* hev-tunnel-linux.c in Sources */ = {isa = PBXBuildFile; fileRef = 2B391B7A635DA1D0CD71E6B1 /* hev-tunnel-linux.c */; };
+		BBBDB784D75C396CDB29E9FA /* hev-tunnel-macos.c in Sources */ = {isa = PBXBuildFile; fileRef = 909975F234497B4F5061A0BE /* hev-tunnel-macos.c */; };
+		D444E58690F57D52C07A5999 /* hev-tunnel-netbsd.c in Sources */ = {isa = PBXBuildFile; fileRef = 6789200679F08A73DECF8660 /* hev-tunnel-netbsd.c */; };
+		234D5869DBB28D66CAF3B707 /* hev-tunnel-windows.c in Sources */ = {isa = PBXBuildFile; fileRef = A5CD025C82BE97CA9C965FDB /* hev-tunnel-windows.c */; };
+		C983F8C48FD0C052645629B9 /* hev-exec.c in Sources */ = {isa = PBXBuildFile; fileRef = 868D821999F345D470EC362B /* hev-exec.c */; };
+		64BA35A5F56EB761263421AB /* hev-list.c in Sources */ = {isa = PBXBuildFile; fileRef = 3267F6DA664C06B832140139 /* hev-list.c */; };
+		F6017474616CC4CCBB7756FA /* hev-logger.c in Sources */ = {isa = PBXBuildFile; fileRef = 0174ADBDEC4355C3D3E05399 /* hev-logger.c */; };
+		108A52BE57F08F2C00B02D62 /* hev-ring-buffer.c in Sources */ = {isa = PBXBuildFile; fileRef = AD710C3C6A7A637FE0B1B714 /* hev-ring-buffer.c */; };
+		7AFD41FFED83AAFE3E3AB254 /* hev-utils.c in Sources */ = {isa = PBXBuildFile; fileRef = C0817555E1E2A85A88C7746E /* hev-utils.c */; };
+		E56CCE9B3B4F7CF43D0B27B8 /* hev-rbtree.c in Sources */ = {isa = PBXBuildFile; fileRef = 18ECB9BA3B6F24818D918E17 /* hev-rbtree.c */; };
+		20AA38816B20CB9049A30E04 /* hev-socks5-authenticator.c in Sources */ = {isa = PBXBuildFile; fileRef = 150749F2EA527E8682F99862 /* hev-socks5-authenticator.c */; };
+		AD8F2BDAFE21FDDB1068784E /* hev-socks5-client-tcp.c in Sources */ = {isa = PBXBuildFile; fileRef = 01670995606B7BB65D967AA9 /* hev-socks5-client-tcp.c */; };
+		48AF72836940818A828DD2EE /* hev-socks5-client-udp.c in Sources */ = {isa = PBXBuildFile; fileRef = 04C4E0EFED8106571EEC4C90 /* hev-socks5-client-udp.c */; };
+		BBDE69325344B3BA421574FF /* hev-socks5-client.c in Sources */ = {isa = PBXBuildFile; fileRef = 2CB8BCF13E1B7FC8564D8A3E /* hev-socks5-client.c */; };
+		B21AC6CBFC36558D51F37523 /* hev-socks5-logger.c in Sources */ = {isa = PBXBuildFile; fileRef = 178E674E1FCCC9E70E25A641 /* hev-socks5-logger.c */; };
+		8A7542A2345089E02DCB60F5 /* hev-socks5-misc.c in Sources */ = {isa = PBXBuildFile; fileRef = 2A1E3DF475BC58A2CE27ACA7 /* hev-socks5-misc.c */; };
+		4ACE449745D80DD79F31BDFB /* hev-socks5-server.c in Sources */ = {isa = PBXBuildFile; fileRef = E67051059E6B8A26901D06AF /* hev-socks5-server.c */; };
+		2089CEA7CF1F4A6C114D40F3 /* hev-socks5-tcp.c in Sources */ = {isa = PBXBuildFile; fileRef = ACA15F23D79BEFBCDD6A65D2 /* hev-socks5-tcp.c */; };
+		5D000D5858DE5BEA5F783710 /* hev-socks5-udp.c in Sources */ = {isa = PBXBuildFile; fileRef = 6D4D9CC71CAC0FF588584444 /* hev-socks5-udp.c */; };
+		FAC6274674A5C3EE4C845275 /* hev-socks5-user.c in Sources */ = {isa = PBXBuildFile; fileRef = 98C7B7F3DB258A2FB11978E7 /* hev-socks5-user.c */; };
+		335FBCADD361D6B0F05B19C7 /* hev-socks5.c in Sources */ = {isa = PBXBuildFile; fileRef = 519C4DC366C1DC8D2095CA61 /* hev-socks5.c */; };
+		C983F8C48FD0C052645629B9 /* hev-exec.c in Sources */ = {isa = PBXBuildFile; fileRef = 868D821999F345D470EC362B /* hev-exec.c */; };
+		64BA35A5F56EB761263421AB /* hev-list.c in Sources */ = {isa = PBXBuildFile; fileRef = 3267F6DA664C06B832140139 /* hev-list.c */; };
+		F6017474616CC4CCBB7756FA /* hev-logger.c in Sources */ = {isa = PBXBuildFile; fileRef = 0174ADBDEC4355C3D3E05399 /* hev-logger.c */; };
+		108A52BE57F08F2C00B02D62 /* hev-ring-buffer.c in Sources */ = {isa = PBXBuildFile; fileRef = AD710C3C6A7A637FE0B1B714 /* hev-ring-buffer.c */; };
+		7AFD41FFED83AAFE3E3AB254 /* hev-utils.c in Sources */ = {isa = PBXBuildFile; fileRef = C0817555E1E2A85A88C7746E /* hev-utils.c */; };
+		060DDF815927C14EAC792E61 /* hev-task-aide.c in Sources */ = {isa = PBXBuildFile; fileRef = 2A5637B63E16FDCA7B2CBE75 /* hev-task-aide.c */; };
+		7C104A04C5517BC093E11B04 /* hev-task-system-schedule.c in Sources */ = {isa = PBXBuildFile; fileRef = 9CAE443368AE01AC5196232D /* hev-task-system-schedule.c */; };
+		FFD308E913E7A5B1D85AF8A3 /* hev-task-system.c in Sources */ = {isa = PBXBuildFile; fileRef = 28DE0F43230BF1A0D7B96CA1 /* hev-task-system.c */; };
+		A57F159C1FA6164CEDE12F3F /* hev-task-io-reactor-epoll.c in Sources */ = {isa = PBXBuildFile; fileRef = 6F6B77CA05DA67DC7BD077A9 /* hev-task-io-reactor-epoll.c */; };
+		6478BA7490DB6D9D1C167100 /* hev-task-io-reactor-iocp.c in Sources */ = {isa = PBXBuildFile; fileRef = B0563C0DFAA57FA6CDDEF921 /* hev-task-io-reactor-iocp.c */; };
+		1A240DC90F01086273E63BD6 /* hev-task-io-reactor-kqueue.c in Sources */ = {isa = PBXBuildFile; fileRef = A9183D8220AACE48AAD83A26 /* hev-task-io-reactor-kqueue.c */; };
+		F4531115148021ACB693CAE2 /* hev-task-channel-select.c in Sources */ = {isa = PBXBuildFile; fileRef = CDF44E10062C1A6975982D11 /* hev-task-channel-select.c */; };
+		832FB1D52E5B2B5C140BDBFB /* hev-task-channel.c in Sources */ = {isa = PBXBuildFile; fileRef = DE0D217DA9E091D0637BC3FD /* hev-task-channel.c */; };
+		453D395F060E04F1AEC87740 /* hev-task-cond.c in Sources */ = {isa = PBXBuildFile; fileRef = B8E74F833608CC1EE957D71F /* hev-task-cond.c */; };
+		B683BCB42C4941FCD0069190 /* hev-task-mutex.c in Sources */ = {isa = PBXBuildFile; fileRef = 5D24EEFBB82626FC7017A8ED /* hev-task-mutex.c */; };
+		9163478FAF52870305AB8B14 /* hev-task-call.c in Sources */ = {isa = PBXBuildFile; fileRef = 49439910EAED240A93718136 /* hev-task-call.c */; };
+		0D5008512D90830AAFE874F6 /* hev-task-executer.c in Sources */ = {isa = PBXBuildFile; fileRef = 2548B577BDCFA77137C89AE0 /* hev-task-executer.c */; };
+		AF181E098DAD37F7DA94257A /* hev-task-stack-heap.c in Sources */ = {isa = PBXBuildFile; fileRef = 75FA3C32974BA0986B1628D1 /* hev-task-stack-heap.c */; };
+		5D01D6D01D8AC817944F5D0D /* hev-task-stack-mmap.c in Sources */ = {isa = PBXBuildFile; fileRef = 0941D8276BFC37888131EE4C /* hev-task-stack-mmap.c */; };
+		B24466A6ADF686CACA9841CD /* hev-task-stack.c in Sources */ = {isa = PBXBuildFile; fileRef = BAB88363CAE53FEB0C510B2B /* hev-task-stack.c */; };
+		0AEFDA5EE0040F849173314F /* hev-task.c in Sources */ = {isa = PBXBuildFile; fileRef = FE1ED0EAA1B157ECCEDA2946 /* hev-task.c */; };
+		CC45CB529AA5335969DE86C6 /* hev-task-timer.c in Sources */ = {isa = PBXBuildFile; fileRef = 304A1E03DB7605CD34F90402 /* hev-task-timer.c */; };
+		6A0DD47D62122BD6889A06CC /* hev-task-dns-proxy.c in Sources */ = {isa = PBXBuildFile; fileRef = 0D477A6FAE8100C53BDBC427 /* hev-task-dns-proxy.c */; };
+		015D5A0F00701993A32318E8 /* hev-task-dns.c in Sources */ = {isa = PBXBuildFile; fileRef = D7EE225852DC0792CC0D384D /* hev-task-dns.c */; };
+		D91E01E60604385DBD689067 /* hev-task-io.c in Sources */ = {isa = PBXBuildFile; fileRef = 7C7021B5D7A835D44CF61CCF /* hev-task-io.c */; };
+		9F3FDBE7839224A216ACB548 /* hev-circular-buffer.c in Sources */ = {isa = PBXBuildFile; fileRef = 83973AA3812B9C473D5D1EF9 /* hev-circular-buffer.c */; };
+		C3545ACCCC81B09236A94304 /* hev-task-io-pipe.c in Sources */ = {isa = PBXBuildFile; fileRef = A672A0B50ECD7BD01DF202F1 /* hev-task-io-pipe.c */; };
+		00C70815DF5918FEA9656BD0 /* hev-task-io-poll.c in Sources */ = {isa = PBXBuildFile; fileRef = 6232B305985B38399544D0C7 /* hev-task-io-poll.c */; };
+		A5937B4741D065E3802D3ACC /* hev-task-io-socket.c in Sources */ = {isa = PBXBuildFile; fileRef = C7522E48ABE6CEE0D3FF53AC /* hev-task-io-socket.c */; };
+		0AF3F685BC48AFA6E9C5D100 /* hev-list.c in Sources */ = {isa = PBXBuildFile; fileRef = 8B0AB67F1710F79600391A89 /* hev-list.c */; };
+		96B7B41621F5281E67F825FE /* hev-object-atomic.c in Sources */ = {isa = PBXBuildFile; fileRef = 935EDD8CBEBEF9EE3B90F37F /* hev-object-atomic.c */; };
+		EC6D8EBBA5E035E019693629 /* hev-object.c in Sources */ = {isa = PBXBuildFile; fileRef = 3766FC69A9CA6570192D769E /* hev-object.c */; };
+		571ADAB50238A1A22CB32A1C /* hev-rbtree-cached.c in Sources */ = {isa = PBXBuildFile; fileRef = F24F97CF7088D88829276DA0 /* hev-rbtree-cached.c */; };
+		AF3C60FBD86C5A91F0ECEFB6 /* hev-rbtree.c in Sources */ = {isa = PBXBuildFile; fileRef = A1565C778C19BCC1365946A2 /* hev-rbtree.c */; };
+		69EA76606FD264188B129E22 /* hev-memory-allocator-api.c in Sources */ = {isa = PBXBuildFile; fileRef = 87DE7876DA966FC82CF2A1CB /* hev-memory-allocator-api.c */; };
+		911E377D359C2C0F078B4669 /* hev-memory-allocator.c in Sources */ = {isa = PBXBuildFile; fileRef = 3AF6E3B5DF5F6E4AF3095B8A /* hev-memory-allocator.c */; };
+		C2F8C6B75EF9E9705D5A79F5 /* hev-memory-allocator-simple.c in Sources */ = {isa = PBXBuildFile; fileRef = 7E8DFF2965F4A1D611CDE338 /* hev-memory-allocator-simple.c */; };
+		84FE213FCF6909DA3743A38B /* hev-memory-allocator-slice.c in Sources */ = {isa = PBXBuildFile; fileRef = E1D11BF751E198E3114A4D88 /* hev-memory-allocator-slice.c */; };
+		481C5F32065251650A285529 /* api_lib.c in Sources */ = {isa = PBXBuildFile; fileRef = 466D5124EB304C196C5256FA /* api_lib.c */; };
+		224B8A234651C812E306F9E3 /* api_msg.c in Sources */ = {isa = PBXBuildFile; fileRef = C64709F7C534B46F5DE03CA9 /* api_msg.c */; };
+		443EA51AAB94EFDBAB42E649 /* err.c in Sources */ = {isa = PBXBuildFile; fileRef = 77F6E6484DAF3564D033F586 /* err.c */; };
+		B8DCC6CEB6AC9015D76C6C06 /* if_api.c in Sources */ = {isa = PBXBuildFile; fileRef = 0692B7920B6D1B8CE64231A4 /* if_api.c */; };
+		B473177CBB0BCAA1BAA38C47 /* netbuf.c in Sources */ = {isa = PBXBuildFile; fileRef = C279C119DD1F33C20017CF03 /* netbuf.c */; };
+		A88E857BFC65E333B14E8FC6 /* netdb.c in Sources */ = {isa = PBXBuildFile; fileRef = EB61EB5A4242FA07074277EF /* netdb.c */; };
+		DE5F25A5342B0A39ACA152F6 /* netifapi.c in Sources */ = {isa = PBXBuildFile; fileRef = 4F0CC5F918BB1DEFD01FF39D /* netifapi.c */; };
+		67DA17DC9D9068A67E608E63 /* sockets.c in Sources */ = {isa = PBXBuildFile; fileRef = E98B454A865126AFB753A189 /* sockets.c */; };
+		EF54E59CF986851E4946C723 /* tcpip.c in Sources */ = {isa = PBXBuildFile; fileRef = 0CA4DCF784FE135A4690FC62 /* tcpip.c */; };
+		644F26C53B0A52BFBE52ED23 /* altcp.c in Sources */ = {isa = PBXBuildFile; fileRef = 700DEE3C7F0A4DC67692F6E6 /* altcp.c */; };
+		CE45BB30665F3F1A06348C28 /* altcp_alloc.c in Sources */ = {isa = PBXBuildFile; fileRef = C1B9AAC3BEC59CA52B2E07B3 /* altcp_alloc.c */; };
+		C8E4CAEB3F439D17E0199AA7 /* altcp_tcp.c in Sources */ = {isa = PBXBuildFile; fileRef = 058C83A68084BA8FA28ECA23 /* altcp_tcp.c */; };
+		672BF2A30D0708EBC137CC7A /* def.c in Sources */ = {isa = PBXBuildFile; fileRef = 66D6D9459C03BE0F53B866EB /* def.c */; };
+		D03EC0243B34AE5850CCF0FF /* dns.c in Sources */ = {isa = PBXBuildFile; fileRef = 31B05E1CDD9F15FE5B91E051 /* dns.c */; };
+		8F50015FDD773BF29859EEF5 /* inet_chksum.c in Sources */ = {isa = PBXBuildFile; fileRef = 883C48FFE57CE8A28F878DC1 /* inet_chksum.c */; };
+		4D56E08FBF6567F4704EDEA7 /* init.c in Sources */ = {isa = PBXBuildFile; fileRef = 94DA68EBE7B9644DFD84614A /* init.c */; };
+		CEFA68E806DD85121243A079 /* ip.c in Sources */ = {isa = PBXBuildFile; fileRef = FA9C26C9C0940A6A708AD428 /* ip.c */; };
+		1F8F0FABD53F0357B0561881 /* acd.c in Sources */ = {isa = PBXBuildFile; fileRef = A10F742C89C77F729ED622A9 /* acd.c */; };
+		58397840154316E693C5CD66 /* autoip.c in Sources */ = {isa = PBXBuildFile; fileRef = F74DEEA6B25F3EED5ED94304 /* autoip.c */; };
+		8B74B46F74AA712DDA9B6318 /* dhcp.c in Sources */ = {isa = PBXBuildFile; fileRef = F54D6E3CFC670C86BCCFDB52 /* dhcp.c */; };
+		EBE2D5F6ED65CF94A9825E19 /* etharp.c in Sources */ = {isa = PBXBuildFile; fileRef = 575EF855CA578A9B49CBF5B5 /* etharp.c */; };
+		BA1B9D70FA118D95A38D02BC /* icmp.c in Sources */ = {isa = PBXBuildFile; fileRef = DC5643A294F372EEC7B7B318 /* icmp.c */; };
+		776AA0C1376994A3E757C8C9 /* igmp.c in Sources */ = {isa = PBXBuildFile; fileRef = 2F2334E4DC8AF677AC4AA6B1 /* igmp.c */; };
+		A131F25A947E4BD832345AC5 /* ip4.c in Sources */ = {isa = PBXBuildFile; fileRef = 0F92DA2669EBAEF217C14F01 /* ip4.c */; };
+		FC2243B44397501ABBF28ADB /* ip4_addr.c in Sources */ = {isa = PBXBuildFile; fileRef = CACD3FA3C7AC8FB709887589 /* ip4_addr.c */; };
+		3942DF71444E8D59E62FAA2A /* ip4_frag.c in Sources */ = {isa = PBXBuildFile; fileRef = BE3D4C7EA30175EED5626647 /* ip4_frag.c */; };
+		C041391854253B57E0DB961B /* dhcp6.c in Sources */ = {isa = PBXBuildFile; fileRef = 3ABC8AF02FF7317C3AE39A27 /* dhcp6.c */; };
+		5DAAC080369541659F6A1EDE /* ethip6.c in Sources */ = {isa = PBXBuildFile; fileRef = AC4B92E14A8455C7C7EBD668 /* ethip6.c */; };
+		AE0C976EE4FCEE026C8C30BC /* icmp6.c in Sources */ = {isa = PBXBuildFile; fileRef = A1EB8F111842A0B40005BF60 /* icmp6.c */; };
+		AB1AFF1674168BB9A7996D38 /* inet6.c in Sources */ = {isa = PBXBuildFile; fileRef = 7DE6B8F2761DA7FD3BCBE0A8 /* inet6.c */; };
+		94FCA248E625F422660A913A /* ip6.c in Sources */ = {isa = PBXBuildFile; fileRef = 0EE8BE8E2D7FD62721445CAD /* ip6.c */; };
+		2DDF2D47CF68D73F58E4815D /* ip6_addr.c in Sources */ = {isa = PBXBuildFile; fileRef = AF866E6269496DE9A2D3C7B1 /* ip6_addr.c */; };
+		D74A829E52382B3888C04977 /* ip6_frag.c in Sources */ = {isa = PBXBuildFile; fileRef = 66BF15A447B1D01D29B713E9 /* ip6_frag.c */; };
+		DD9C12054C638CA14F83FCF4 /* mld6.c in Sources */ = {isa = PBXBuildFile; fileRef = 9024455D193BC458404AC947 /* mld6.c */; };
+		E574D8591A78A9F346A375BA /* nd6.c in Sources */ = {isa = PBXBuildFile; fileRef = 04A102E884E5B71642305ABF /* nd6.c */; };
+		92477EA64D7CC879F5EDFF75 /* mem.c in Sources */ = {isa = PBXBuildFile; fileRef = 8239308AD8178CE21B5D155B /* mem.c */; };
+		91B335C6B9FD4E79B917EEBA /* memp.c in Sources */ = {isa = PBXBuildFile; fileRef = F979720AD4D474C1C04DAD3F /* memp.c */; };
+		0839DB84A3ED723D481EDB25 /* netif.c in Sources */ = {isa = PBXBuildFile; fileRef = CF293F7E36A8343C191E6DBF /* netif.c */; };
+		60FC5E440269FCC07B20D14F /* pbuf.c in Sources */ = {isa = PBXBuildFile; fileRef = CD8E51A6199C020F36D2B26E /* pbuf.c */; };
+		1F7834A23B0DCC9960D8380F /* raw.c in Sources */ = {isa = PBXBuildFile; fileRef = B3B7C82AABA2A278B99BD3C7 /* raw.c */; };
+		52DEF2E5DE73A367924373EE /* stats.c in Sources */ = {isa = PBXBuildFile; fileRef = D32B4A2FC3363311E54934B7 /* stats.c */; };
+		B41D4DA43717BFD3F86B430F /* sys.c in Sources */ = {isa = PBXBuildFile; fileRef = E6A63BDE80B2BB39F3CC538A /* sys.c */; };
+		F522053708C834AC09AD81D1 /* tcp.c in Sources */ = {isa = PBXBuildFile; fileRef = 084E885E9E92255D4C7032FA /* tcp.c */; };
+		8CFCCAFB2316666F373527D3 /* tcp_in.c in Sources */ = {isa = PBXBuildFile; fileRef = 6602501D399D24CC8A9FE5B3 /* tcp_in.c */; };
+		0DD552D98CAECD188A2B024B /* tcp_out.c in Sources */ = {isa = PBXBuildFile; fileRef = 9F82FFF31182679732EE79F9 /* tcp_out.c */; };
+		872C29C83B8D6D986CEAE15B /* timeouts.c in Sources */ = {isa = PBXBuildFile; fileRef = 3A3897FFF2418D1C0DA8E0F5 /* timeouts.c */; };
+		ABB09CBF0E9BEBC1FAB92EEE /* udp.c in Sources */ = {isa = PBXBuildFile; fileRef = 6F8003510C4A35B2F013FEB2 /* udp.c */; };
+		CF55764AD4F439853DE44230 /* bridgeif.c in Sources */ = {isa = PBXBuildFile; fileRef = A2B697957E9E10544C981CB9 /* bridgeif.c */; };
+		C64BCB48D920C69CE27FCB92 /* bridgeif_fdb.c in Sources */ = {isa = PBXBuildFile; fileRef = 2007C39D35596454ED3EE966 /* bridgeif_fdb.c */; };
+		085F91C3797B52CF6E4B2B79 /* ethernet.c in Sources */ = {isa = PBXBuildFile; fileRef = 2629DE5370FC3F91B88D10ED /* ethernet.c */; };
+		FDB8EE6BDFF5E093239700A1 /* lowpan6.c in Sources */ = {isa = PBXBuildFile; fileRef = 05CAED65AF46C7CBB1CC38B6 /* lowpan6.c */; };
+		EEFE1B95D1EA0B454E0DF995 /* lowpan6_ble.c in Sources */ = {isa = PBXBuildFile; fileRef = 37D4C9930941C1EF66086286 /* lowpan6_ble.c */; };
+		F1C9276991A80EB018DA95AD /* lowpan6_common.c in Sources */ = {isa = PBXBuildFile; fileRef = 3820BF67F2758BE3D03FD232 /* lowpan6_common.c */; };
+		B39FC78E7FB4F427F8C86633 /* auth.c in Sources */ = {isa = PBXBuildFile; fileRef = B6003545D27B70CB2C3C4B88 /* auth.c */; };
+		2FEDFF00B3FCF6B1EF086580 /* ccp.c in Sources */ = {isa = PBXBuildFile; fileRef = 07F8E0A8C1DC034F15689919 /* ccp.c */; };
+		456B24BB2E329E66BEC6D3B9 /* chap-md5.c in Sources */ = {isa = PBXBuildFile; fileRef = 35150D330A6D0A5D41166597 /* chap-md5.c */; };
+		C27A25AD1A006662F8EEAE35 /* chap-new.c in Sources */ = {isa = PBXBuildFile; fileRef = 9818EDB205935EC009D622E1 /* chap-new.c */; };
+		DB2AB287024B1FCAD72D4827 /* chap_ms.c in Sources */ = {isa = PBXBuildFile; fileRef = DD02C3D691CFE5FE2C993A0B /* chap_ms.c */; };
+		2762E9E463E1D90B49B152DF /* demand.c in Sources */ = {isa = PBXBuildFile; fileRef = 22B65D4C6DB551A0FB5E51DC /* demand.c */; };
+		EE905E3C2BD4F57591EF6E5B /* eap.c in Sources */ = {isa = PBXBuildFile; fileRef = A01868A066EFDDFA3DBB2E7A /* eap.c */; };
+		5B2B9639637C0C6211BADDA5 /* ecp.c in Sources */ = {isa = PBXBuildFile; fileRef = 312CB9BDF96BC5944EE8A3E6 /* ecp.c */; };
+		C5CB0BFD1F591BA607DE8941 /* eui64.c in Sources */ = {isa = PBXBuildFile; fileRef = 7E7890B36E669BB21929F799 /* eui64.c */; };
+		EFDD113D0C0FD5357420F70E /* fsm.c in Sources */ = {isa = PBXBuildFile; fileRef = DF9AE5A8834EDF70AD5DE4A2 /* fsm.c */; };
+		24E8FD54D61424303B6E921E /* ipcp.c in Sources */ = {isa = PBXBuildFile; fileRef = 8B55941AC4F67DD43D5EFDEB /* ipcp.c */; };
+		B0048527956EF9E8CF6BAFAE /* ipv6cp.c in Sources */ = {isa = PBXBuildFile; fileRef = 6C2900009649DE913282E424 /* ipv6cp.c */; };
+		C84BFC0C6465A08A939FF1EB /* lcp.c in Sources */ = {isa = PBXBuildFile; fileRef = 5B77319D2BF028EB34B4348A /* lcp.c */; };
+		7EE59DB85FE3E67A74DAE56F /* magic.c in Sources */ = {isa = PBXBuildFile; fileRef = 36567F9FC115BC6DFA1578CA /* magic.c */; };
+		AB8B6698D8E64ABD4730D4B5 /* mppe.c in Sources */ = {isa = PBXBuildFile; fileRef = A84B0707CF411528B960AF20 /* mppe.c */; };
+		38F8F721AE6D2AAD6ED0B085 /* multilink.c in Sources */ = {isa = PBXBuildFile; fileRef = 41B4678B2321BF1D3A64D9A7 /* multilink.c */; };
+		884D28695671DF44DAE1B089 /* arc4.c in Sources */ = {isa = PBXBuildFile; fileRef = FC6BC06A1C66542023829669 /* arc4.c */; };
+		7ED220CBE0BCBCB6F2061B13 /* des.c in Sources */ = {isa = PBXBuildFile; fileRef = AFB5EA2486C98AD0DCE01E7F /* des.c */; };
+		F9A0E9EB22009A26CA8F045E /* md4.c in Sources */ = {isa = PBXBuildFile; fileRef = D454CF5727C874092B21905E /* md4.c */; };
+		AFE17EC0D788AA55F9405A7B /* md5.c in Sources */ = {isa = PBXBuildFile; fileRef = 69C68A953F83DFB43C96775B /* md5.c */; };
+		2F8AE3355EF19C6A1F61452F /* sha1.c in Sources */ = {isa = PBXBuildFile; fileRef = 12F244A8359AE2B90AA306A9 /* sha1.c */; };
+		854CD770CB943DDE0CE40412 /* ppp.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C4DBDFCD360BCAADB8877B1 /* ppp.c */; };
+		F09BAFD62D72CE0FA748F1A5 /* pppapi.c in Sources */ = {isa = PBXBuildFile; fileRef = 8A82FF2FB236252088E834AE /* pppapi.c */; };
+		C70D7F62A5ADED1585E76F00 /* pppcrypt.c in Sources */ = {isa = PBXBuildFile; fileRef = C96F216EE686974009B1E631 /* pppcrypt.c */; };
+		92C2FE8762D1545A6C142B6E /* pppoe.c in Sources */ = {isa = PBXBuildFile; fileRef = 43ACB60EF481999D1056D89A /* pppoe.c */; };
+		6042BDA1F7D3013863D17ECD /* pppol2tp.c in Sources */ = {isa = PBXBuildFile; fileRef = 3B483B9DFABB00E3C1B635DA /* pppol2tp.c */; };
+		7FE894AB0CE979270AE50A0B /* pppos.c in Sources */ = {isa = PBXBuildFile; fileRef = F10B37A8DC6622EC56620349 /* pppos.c */; };
+		F7910D1F7AE011E76BDD7005 /* upap.c in Sources */ = {isa = PBXBuildFile; fileRef = DDB52169EFD4667DE0E15EA1 /* upap.c */; };
+		31D2D9B7951B28443D5164B2 /* utils.c in Sources */ = {isa = PBXBuildFile; fileRef = 36007DED8BA291C88843A238 /* utils.c */; };
+		9BF4F33217A5A117CBCE11B6 /* vj.c in Sources */ = {isa = PBXBuildFile; fileRef = 89BCCE066F4918B547105F8A /* vj.c */; };
+		16A6A0E2111E7CFDF603DFBC /* slipif.c in Sources */ = {isa = PBXBuildFile; fileRef = 0B006723153338CD632BB1EF /* slipif.c */; };
+		8AF6C552FBACD0D03246DD07 /* zepif.c in Sources */ = {isa = PBXBuildFile; fileRef = FC73462D7CAA95851271BB61 /* zepif.c */; };
+		0BF5B3A429178D81C711CE43 /* mem.c in Sources */ = {isa = PBXBuildFile; fileRef = 6AC5371E6D1A77446E69DFB1 /* mem.c */; };
+		1A0BFB3F5E421C60EAB09B58 /* perf.c in Sources */ = {isa = PBXBuildFile; fileRef = 3D2AC834E7AFB2A320D24EA3 /* perf.c */; };
+		F843632FB3D3F923AAD7F91A /* sys_arch.c in Sources */ = {isa = PBXBuildFile; fileRef = B8CA93B7A90E0B994E45EAA6 /* sys_arch.c */; };
+		E765B716B776C75C18EBE4C3 /* fifo.c in Sources */ = {isa = PBXBuildFile; fileRef = A5677DC32F58C89DA0ABF54D /* fifo.c */; };
+		335F5578AB1B3E59A97FBE27 /* list.c in Sources */ = {isa = PBXBuildFile; fileRef = F3628CBE0916261376659F4D /* list.c */; };
+		30CBDFD1DC02A3D0CCC35340 /* pcapif.c in Sources */ = {isa = PBXBuildFile; fileRef = 99D0645F00BC928C6C4C92C4 /* pcapif.c */; };
+		C17BBC33B79BECDA61EB8E70 /* sio.c in Sources */ = {isa = PBXBuildFile; fileRef = 16573BD7DC0799264D90A627 /* sio.c */; };
+		C4ED0FCE5DAA5C6B497C5ED6 /* tapif.c in Sources */ = {isa = PBXBuildFile; fileRef = EBF91C65307A6202C84480F9 /* tapif.c */; };
+		D951EE19B9846942D2A42478 /* sys_arch.c in Sources */ = {isa = PBXBuildFile; fileRef = 3C4C0EB1CACE7CF5CC0F24BE /* sys_arch.c */; };
+		391FA4608F4C5EA2D2D8336E /* sio.c in Sources */ = {isa = PBXBuildFile; fileRef = E809D6E89D5883A4326288C1 /* sio.c */; };
+		416FDBD4F841DDF9E9F85529 /* api.c in Sources */ = {isa = PBXBuildFile; fileRef = D025E1D20BA1598F221FE2CF /* api.c */; };
+		DF92321DAE8D87DAF20F38CF /* dumper.c in Sources */ = {isa = PBXBuildFile; fileRef = 798C7A94EC7C171DCD08719A /* dumper.c */; };
+		E694572D3CCE1500870865E1 /* emitter.c in Sources */ = {isa = PBXBuildFile; fileRef = 66FC3B6795D1C54D77540D8E /* emitter.c */; };
+		5C418BC9DA84946BEF659E59 /* loader.c in Sources */ = {isa = PBXBuildFile; fileRef = 1E57A70C3F5D8031613AFD4A /* loader.c */; };
+		41B64217D5375BF43AF4D043 /* parser.c in Sources */ = {isa = PBXBuildFile; fileRef = 10727835B469652B4E288D02 /* parser.c */; };
+		983C9FC2A547603C35F16F18 /* reader.c in Sources */ = {isa = PBXBuildFile; fileRef = A6A759F398FA1EBD05E885A4 /* reader.c */; };
+		09EC93C3E6C2EE3113FBBC4F /* scanner.c in Sources */ = {isa = PBXBuildFile; fileRef = E3D8F1B67D62FE9BF9A0C014 /* scanner.c */; };
+		3CF066541F7612B2F38C29ED /* writer.c in Sources */ = {isa = PBXBuildFile; fileRef = 5B13F9D1E7E49A31505C4658 /* writer.c */; };
+		CDC9F3B6A16B6F19143FF9B2 /* PacketTunnelProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = B73BD7965D255EDAAC6A4472 /* PacketTunnelProvider.swift */; };
+		DC5226C0347CBDF839D61EEE /* hev-bridge.c in Sources */ = {isa = PBXBuildFile; fileRef = 12C7229EAFBBFD6AA9C5AE3F /* hev-bridge.c */; };
+		DB12DEAE466C151A66B65C92 /* ArmanCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3EB014E6C7A4281F963113D8 /* ArmanCore.framework */; };
+		9E6A06964087B05079FA8699 /* ArmanCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3EB014E6C7A4281F963113D8 /* ArmanCore.framework */; };
+		416B8E7AB34EC8470791E9EC /* ArmanCore.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 3EB014E6C7A4281F963113D8 /* ArmanCore.framework */; settings = {ATTRIBUTES = (CodeSign, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		331C8085294A63A400263BE5 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 97C146E61CF9000F007C117D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 97C146ED1CF9000F007C117D;
+			remoteInfo = Runner;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		9705A1C41CF9048500538489 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				416B8E7AB34EC8470791E9EC /* ArmanCore.framework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		1498D2321E8E86230040F4C2 /* GeneratedPluginRegistrant.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GeneratedPluginRegistrant.h; sourceTree = "<group>"; };
+		1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GeneratedPluginRegistrant.m; sourceTree = "<group>"; };
+		331C807B294A618700263BE5 /* RunnerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunnerTests.swift; sourceTree = "<group>"; };
+		331C8081294A63A400263BE5 /* RunnerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RunnerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = AppFrameworkInfo.plist; path = Flutter/AppFrameworkInfo.plist; sourceTree = "<group>"; };
+		74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Runner-Bridging-Header.h"; sourceTree = "<group>"; };
+		74858FAE1ED2DC5600515810 /* AppDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		7884E8672EC3CC0400C636F2 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		78E0A7A72DC9AD7400C4905E /* FlutterGeneratedPluginSwiftPackage */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = FlutterGeneratedPluginSwiftPackage; path = Flutter/ephemeral/Packages/FlutterGeneratedPluginSwiftPackage; sourceTree = "<group>"; };
+		7AFA3C8E1D35360C0083082E /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Release.xcconfig; path = Flutter/Release.xcconfig; sourceTree = "<group>"; };
+		9740EEB21CF90195004384FC /* Debug.xcconfig */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xcconfig; name = Debug.xcconfig; path = Flutter/Debug.xcconfig; sourceTree = "<group>"; };
+		9740EEB31CF90195004384FC /* Generated.xcconfig */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xcconfig; name = Generated.xcconfig; path = Flutter/Generated.xcconfig; sourceTree = "<group>"; };
+		97C146EE1CF9000F007C117D /* Runner.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Runner.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		97C146FB1CF9000F007C117D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		97C146FD1CF9000F007C117D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		97C147001CF9000F007C117D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		97C147021CF9000F007C117D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		18ECB9BA3B6F24818D918E17 /* hev-rbtree.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/src/core/src/hev-rbtree.c; sourceTree = "<group>"; };
+		150749F2EA527E8682F99862 /* hev-socks5-authenticator.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/src/core/src/hev-socks5-authenticator.c; sourceTree = "<group>"; };
+		01670995606B7BB65D967AA9 /* hev-socks5-client-tcp.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/src/core/src/hev-socks5-client-tcp.c; sourceTree = "<group>"; };
+		04C4E0EFED8106571EEC4C90 /* hev-socks5-client-udp.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/src/core/src/hev-socks5-client-udp.c; sourceTree = "<group>"; };
+		2CB8BCF13E1B7FC8564D8A3E /* hev-socks5-client.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/src/core/src/hev-socks5-client.c; sourceTree = "<group>"; };
+		178E674E1FCCC9E70E25A641 /* hev-socks5-logger.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/src/core/src/hev-socks5-logger.c; sourceTree = "<group>"; };
+		2A1E3DF475BC58A2CE27ACA7 /* hev-socks5-misc.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/src/core/src/hev-socks5-misc.c; sourceTree = "<group>"; };
+		E67051059E6B8A26901D06AF /* hev-socks5-server.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/src/core/src/hev-socks5-server.c; sourceTree = "<group>"; };
+		ACA15F23D79BEFBCDD6A65D2 /* hev-socks5-tcp.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/src/core/src/hev-socks5-tcp.c; sourceTree = "<group>"; };
+		6D4D9CC71CAC0FF588584444 /* hev-socks5-udp.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/src/core/src/hev-socks5-udp.c; sourceTree = "<group>"; };
+		98C7B7F3DB258A2FB11978E7 /* hev-socks5-user.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/src/core/src/hev-socks5-user.c; sourceTree = "<group>"; };
+		519C4DC366C1DC8D2095CA61 /* hev-socks5.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/src/core/src/hev-socks5.c; sourceTree = "<group>"; };
+		9219AC02D6A79BD487B02106 /* hev-config.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/src/hev-config.c; sourceTree = "<group>"; };
+		95036758F00849570C4C383B /* hev-main.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/src/hev-main.c; sourceTree = "<group>"; };
+		E5E86D3962412E964A141913 /* hev-mapped-dns.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/src/hev-mapped-dns.c; sourceTree = "<group>"; };
+		B758CABD28998EA536636FE4 /* hev-socks5-session-tcp.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/src/hev-socks5-session-tcp.c; sourceTree = "<group>"; };
+		A64221FCFC2D90E1E6518994 /* hev-socks5-session-udp.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/src/hev-socks5-session-udp.c; sourceTree = "<group>"; };
+		12E14A0A934ACB34DB92AABF /* hev-socks5-session.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/src/hev-socks5-session.c; sourceTree = "<group>"; };
+		DB76C62188E56A64CB9DBBD8 /* hev-socks5-tunnel.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/src/hev-socks5-tunnel.c; sourceTree = "<group>"; };
+		ACD35D4D24E0E3C533BE8ACF /* hev-tunnel-freebsd.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/src/hev-tunnel-freebsd.c; sourceTree = "<group>"; };
+		2B391B7A635DA1D0CD71E6B1 /* hev-tunnel-linux.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/src/hev-tunnel-linux.c; sourceTree = "<group>"; };
+		909975F234497B4F5061A0BE /* hev-tunnel-macos.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/src/hev-tunnel-macos.c; sourceTree = "<group>"; };
+		6789200679F08A73DECF8660 /* hev-tunnel-netbsd.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/src/hev-tunnel-netbsd.c; sourceTree = "<group>"; };
+		A5CD025C82BE97CA9C965FDB /* hev-tunnel-windows.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/src/hev-tunnel-windows.c; sourceTree = "<group>"; };
+		868D821999F345D470EC362B /* hev-exec.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/src/misc/hev-exec.c; sourceTree = "<group>"; };
+		3267F6DA664C06B832140139 /* hev-list.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/src/misc/hev-list.c; sourceTree = "<group>"; };
+		0174ADBDEC4355C3D3E05399 /* hev-logger.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/src/misc/hev-logger.c; sourceTree = "<group>"; };
+		AD710C3C6A7A637FE0B1B714 /* hev-ring-buffer.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/src/misc/hev-ring-buffer.c; sourceTree = "<group>"; };
+		C0817555E1E2A85A88C7746E /* hev-utils.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/src/misc/hev-utils.c; sourceTree = "<group>"; };
+		18ECB9BA3B6F24818D918E17 /* hev-rbtree.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/src/core/src/hev-rbtree.c; sourceTree = "<group>"; };
+		150749F2EA527E8682F99862 /* hev-socks5-authenticator.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/src/core/src/hev-socks5-authenticator.c; sourceTree = "<group>"; };
+		01670995606B7BB65D967AA9 /* hev-socks5-client-tcp.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/src/core/src/hev-socks5-client-tcp.c; sourceTree = "<group>"; };
+		04C4E0EFED8106571EEC4C90 /* hev-socks5-client-udp.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/src/core/src/hev-socks5-client-udp.c; sourceTree = "<group>"; };
+		2CB8BCF13E1B7FC8564D8A3E /* hev-socks5-client.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/src/core/src/hev-socks5-client.c; sourceTree = "<group>"; };
+		178E674E1FCCC9E70E25A641 /* hev-socks5-logger.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/src/core/src/hev-socks5-logger.c; sourceTree = "<group>"; };
+		2A1E3DF475BC58A2CE27ACA7 /* hev-socks5-misc.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/src/core/src/hev-socks5-misc.c; sourceTree = "<group>"; };
+		E67051059E6B8A26901D06AF /* hev-socks5-server.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/src/core/src/hev-socks5-server.c; sourceTree = "<group>"; };
+		ACA15F23D79BEFBCDD6A65D2 /* hev-socks5-tcp.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/src/core/src/hev-socks5-tcp.c; sourceTree = "<group>"; };
+		6D4D9CC71CAC0FF588584444 /* hev-socks5-udp.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/src/core/src/hev-socks5-udp.c; sourceTree = "<group>"; };
+		98C7B7F3DB258A2FB11978E7 /* hev-socks5-user.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/src/core/src/hev-socks5-user.c; sourceTree = "<group>"; };
+		519C4DC366C1DC8D2095CA61 /* hev-socks5.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/src/core/src/hev-socks5.c; sourceTree = "<group>"; };
+		868D821999F345D470EC362B /* hev-exec.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/src/misc/hev-exec.c; sourceTree = "<group>"; };
+		3267F6DA664C06B832140139 /* hev-list.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/src/misc/hev-list.c; sourceTree = "<group>"; };
+		0174ADBDEC4355C3D3E05399 /* hev-logger.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/src/misc/hev-logger.c; sourceTree = "<group>"; };
+		AD710C3C6A7A637FE0B1B714 /* hev-ring-buffer.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/src/misc/hev-ring-buffer.c; sourceTree = "<group>"; };
+		C0817555E1E2A85A88C7746E /* hev-utils.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/src/misc/hev-utils.c; sourceTree = "<group>"; };
+		2A5637B63E16FDCA7B2CBE75 /* hev-task-aide.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/hev-task-system/src/kern/aide/hev-task-aide.c; sourceTree = "<group>"; };
+		9CAE443368AE01AC5196232D /* hev-task-system-schedule.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/hev-task-system/src/kern/core/hev-task-system-schedule.c; sourceTree = "<group>"; };
+		28DE0F43230BF1A0D7B96CA1 /* hev-task-system.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/hev-task-system/src/kern/core/hev-task-system.c; sourceTree = "<group>"; };
+		6F6B77CA05DA67DC7BD077A9 /* hev-task-io-reactor-epoll.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/hev-task-system/src/kern/io/hev-task-io-reactor-epoll.c; sourceTree = "<group>"; };
+		B0563C0DFAA57FA6CDDEF921 /* hev-task-io-reactor-iocp.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/hev-task-system/src/kern/io/hev-task-io-reactor-iocp.c; sourceTree = "<group>"; };
+		A9183D8220AACE48AAD83A26 /* hev-task-io-reactor-kqueue.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/hev-task-system/src/kern/io/hev-task-io-reactor-kqueue.c; sourceTree = "<group>"; };
+		CDF44E10062C1A6975982D11 /* hev-task-channel-select.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/hev-task-system/src/kern/itc/hev-task-channel-select.c; sourceTree = "<group>"; };
+		DE0D217DA9E091D0637BC3FD /* hev-task-channel.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/hev-task-system/src/kern/itc/hev-task-channel.c; sourceTree = "<group>"; };
+		B8E74F833608CC1EE957D71F /* hev-task-cond.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/hev-task-system/src/kern/sync/hev-task-cond.c; sourceTree = "<group>"; };
+		5D24EEFBB82626FC7017A8ED /* hev-task-mutex.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/hev-task-system/src/kern/sync/hev-task-mutex.c; sourceTree = "<group>"; };
+		49439910EAED240A93718136 /* hev-task-call.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/hev-task-system/src/kern/task/hev-task-call.c; sourceTree = "<group>"; };
+		2548B577BDCFA77137C89AE0 /* hev-task-executer.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/hev-task-system/src/kern/task/hev-task-executer.c; sourceTree = "<group>"; };
+		75FA3C32974BA0986B1628D1 /* hev-task-stack-heap.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/hev-task-system/src/kern/task/hev-task-stack-heap.c; sourceTree = "<group>"; };
+		0941D8276BFC37888131EE4C /* hev-task-stack-mmap.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/hev-task-system/src/kern/task/hev-task-stack-mmap.c; sourceTree = "<group>"; };
+		BAB88363CAE53FEB0C510B2B /* hev-task-stack.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/hev-task-system/src/kern/task/hev-task-stack.c; sourceTree = "<group>"; };
+		FE1ED0EAA1B157ECCEDA2946 /* hev-task.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/hev-task-system/src/kern/task/hev-task.c; sourceTree = "<group>"; };
+		304A1E03DB7605CD34F90402 /* hev-task-timer.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/hev-task-system/src/kern/time/hev-task-timer.c; sourceTree = "<group>"; };
+		0D477A6FAE8100C53BDBC427 /* hev-task-dns-proxy.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/hev-task-system/src/lib/dns/hev-task-dns-proxy.c; sourceTree = "<group>"; };
+		D7EE225852DC0792CC0D384D /* hev-task-dns.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/hev-task-system/src/lib/dns/hev-task-dns.c; sourceTree = "<group>"; };
+		7C7021B5D7A835D44CF61CCF /* hev-task-io.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/hev-task-system/src/lib/io/basic/hev-task-io.c; sourceTree = "<group>"; };
+		83973AA3812B9C473D5D1EF9 /* hev-circular-buffer.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/hev-task-system/src/lib/io/buffer/hev-circular-buffer.c; sourceTree = "<group>"; };
+		A672A0B50ECD7BD01DF202F1 /* hev-task-io-pipe.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/hev-task-system/src/lib/io/pipe/hev-task-io-pipe.c; sourceTree = "<group>"; };
+		6232B305985B38399544D0C7 /* hev-task-io-poll.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/hev-task-system/src/lib/io/poll/hev-task-io-poll.c; sourceTree = "<group>"; };
+		C7522E48ABE6CEE0D3FF53AC /* hev-task-io-socket.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/hev-task-system/src/lib/io/socket/hev-task-io-socket.c; sourceTree = "<group>"; };
+		8B0AB67F1710F79600391A89 /* hev-list.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/hev-task-system/src/lib/list/hev-list.c; sourceTree = "<group>"; };
+		935EDD8CBEBEF9EE3B90F37F /* hev-object-atomic.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/hev-task-system/src/lib/object/hev-object-atomic.c; sourceTree = "<group>"; };
+		3766FC69A9CA6570192D769E /* hev-object.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/hev-task-system/src/lib/object/hev-object.c; sourceTree = "<group>"; };
+		F24F97CF7088D88829276DA0 /* hev-rbtree-cached.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/hev-task-system/src/lib/rbtree/hev-rbtree-cached.c; sourceTree = "<group>"; };
+		A1565C778C19BCC1365946A2 /* hev-rbtree.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/hev-task-system/src/lib/rbtree/hev-rbtree.c; sourceTree = "<group>"; };
+		87DE7876DA966FC82CF2A1CB /* hev-memory-allocator-api.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/hev-task-system/src/mem/api/hev-memory-allocator-api.c; sourceTree = "<group>"; };
+		3AF6E3B5DF5F6E4AF3095B8A /* hev-memory-allocator.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/hev-task-system/src/mem/base/hev-memory-allocator.c; sourceTree = "<group>"; };
+		7E8DFF2965F4A1D611CDE338 /* hev-memory-allocator-simple.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/hev-task-system/src/mem/simple/hev-memory-allocator-simple.c; sourceTree = "<group>"; };
+		E1D11BF751E198E3114A4D88 /* hev-memory-allocator-slice.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/hev-task-system/src/mem/slice/hev-memory-allocator-slice.c; sourceTree = "<group>"; };
+		466D5124EB304C196C5256FA /* api_lib.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/api/api_lib.c; sourceTree = "<group>"; };
+		C64709F7C534B46F5DE03CA9 /* api_msg.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/api/api_msg.c; sourceTree = "<group>"; };
+		77F6E6484DAF3564D033F586 /* err.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/api/err.c; sourceTree = "<group>"; };
+		0692B7920B6D1B8CE64231A4 /* if_api.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/api/if_api.c; sourceTree = "<group>"; };
+		C279C119DD1F33C20017CF03 /* netbuf.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/api/netbuf.c; sourceTree = "<group>"; };
+		EB61EB5A4242FA07074277EF /* netdb.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/api/netdb.c; sourceTree = "<group>"; };
+		4F0CC5F918BB1DEFD01FF39D /* netifapi.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/api/netifapi.c; sourceTree = "<group>"; };
+		E98B454A865126AFB753A189 /* sockets.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/api/sockets.c; sourceTree = "<group>"; };
+		0CA4DCF784FE135A4690FC62 /* tcpip.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/api/tcpip.c; sourceTree = "<group>"; };
+		700DEE3C7F0A4DC67692F6E6 /* altcp.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/core/altcp.c; sourceTree = "<group>"; };
+		C1B9AAC3BEC59CA52B2E07B3 /* altcp_alloc.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/core/altcp_alloc.c; sourceTree = "<group>"; };
+		058C83A68084BA8FA28ECA23 /* altcp_tcp.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/core/altcp_tcp.c; sourceTree = "<group>"; };
+		66D6D9459C03BE0F53B866EB /* def.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/core/def.c; sourceTree = "<group>"; };
+		31B05E1CDD9F15FE5B91E051 /* dns.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/core/dns.c; sourceTree = "<group>"; };
+		883C48FFE57CE8A28F878DC1 /* inet_chksum.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/core/inet_chksum.c; sourceTree = "<group>"; };
+		94DA68EBE7B9644DFD84614A /* init.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/core/init.c; sourceTree = "<group>"; };
+		FA9C26C9C0940A6A708AD428 /* ip.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/core/ip.c; sourceTree = "<group>"; };
+		A10F742C89C77F729ED622A9 /* acd.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/core/ipv4/acd.c; sourceTree = "<group>"; };
+		F74DEEA6B25F3EED5ED94304 /* autoip.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/core/ipv4/autoip.c; sourceTree = "<group>"; };
+		F54D6E3CFC670C86BCCFDB52 /* dhcp.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/core/ipv4/dhcp.c; sourceTree = "<group>"; };
+		575EF855CA578A9B49CBF5B5 /* etharp.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/core/ipv4/etharp.c; sourceTree = "<group>"; };
+		DC5643A294F372EEC7B7B318 /* icmp.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/core/ipv4/icmp.c; sourceTree = "<group>"; };
+		2F2334E4DC8AF677AC4AA6B1 /* igmp.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/core/ipv4/igmp.c; sourceTree = "<group>"; };
+		0F92DA2669EBAEF217C14F01 /* ip4.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/core/ipv4/ip4.c; sourceTree = "<group>"; };
+		CACD3FA3C7AC8FB709887589 /* ip4_addr.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/core/ipv4/ip4_addr.c; sourceTree = "<group>"; };
+		BE3D4C7EA30175EED5626647 /* ip4_frag.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/core/ipv4/ip4_frag.c; sourceTree = "<group>"; };
+		3ABC8AF02FF7317C3AE39A27 /* dhcp6.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/core/ipv6/dhcp6.c; sourceTree = "<group>"; };
+		AC4B92E14A8455C7C7EBD668 /* ethip6.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/core/ipv6/ethip6.c; sourceTree = "<group>"; };
+		A1EB8F111842A0B40005BF60 /* icmp6.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/core/ipv6/icmp6.c; sourceTree = "<group>"; };
+		7DE6B8F2761DA7FD3BCBE0A8 /* inet6.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/core/ipv6/inet6.c; sourceTree = "<group>"; };
+		0EE8BE8E2D7FD62721445CAD /* ip6.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/core/ipv6/ip6.c; sourceTree = "<group>"; };
+		AF866E6269496DE9A2D3C7B1 /* ip6_addr.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/core/ipv6/ip6_addr.c; sourceTree = "<group>"; };
+		66BF15A447B1D01D29B713E9 /* ip6_frag.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/core/ipv6/ip6_frag.c; sourceTree = "<group>"; };
+		9024455D193BC458404AC947 /* mld6.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/core/ipv6/mld6.c; sourceTree = "<group>"; };
+		04A102E884E5B71642305ABF /* nd6.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/core/ipv6/nd6.c; sourceTree = "<group>"; };
+		8239308AD8178CE21B5D155B /* mem.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/core/mem.c; sourceTree = "<group>"; };
+		F979720AD4D474C1C04DAD3F /* memp.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/core/memp.c; sourceTree = "<group>"; };
+		CF293F7E36A8343C191E6DBF /* netif.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/core/netif.c; sourceTree = "<group>"; };
+		CD8E51A6199C020F36D2B26E /* pbuf.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/core/pbuf.c; sourceTree = "<group>"; };
+		B3B7C82AABA2A278B99BD3C7 /* raw.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/core/raw.c; sourceTree = "<group>"; };
+		D32B4A2FC3363311E54934B7 /* stats.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/core/stats.c; sourceTree = "<group>"; };
+		E6A63BDE80B2BB39F3CC538A /* sys.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/core/sys.c; sourceTree = "<group>"; };
+		084E885E9E92255D4C7032FA /* tcp.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/core/tcp.c; sourceTree = "<group>"; };
+		6602501D399D24CC8A9FE5B3 /* tcp_in.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/core/tcp_in.c; sourceTree = "<group>"; };
+		9F82FFF31182679732EE79F9 /* tcp_out.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/core/tcp_out.c; sourceTree = "<group>"; };
+		3A3897FFF2418D1C0DA8E0F5 /* timeouts.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/core/timeouts.c; sourceTree = "<group>"; };
+		6F8003510C4A35B2F013FEB2 /* udp.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/core/udp.c; sourceTree = "<group>"; };
+		A2B697957E9E10544C981CB9 /* bridgeif.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/netif/bridgeif.c; sourceTree = "<group>"; };
+		2007C39D35596454ED3EE966 /* bridgeif_fdb.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/netif/bridgeif_fdb.c; sourceTree = "<group>"; };
+		2629DE5370FC3F91B88D10ED /* ethernet.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/netif/ethernet.c; sourceTree = "<group>"; };
+		05CAED65AF46C7CBB1CC38B6 /* lowpan6.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/netif/lowpan6.c; sourceTree = "<group>"; };
+		37D4C9930941C1EF66086286 /* lowpan6_ble.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/netif/lowpan6_ble.c; sourceTree = "<group>"; };
+		3820BF67F2758BE3D03FD232 /* lowpan6_common.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/netif/lowpan6_common.c; sourceTree = "<group>"; };
+		B6003545D27B70CB2C3C4B88 /* auth.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/netif/ppp/auth.c; sourceTree = "<group>"; };
+		07F8E0A8C1DC034F15689919 /* ccp.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/netif/ppp/ccp.c; sourceTree = "<group>"; };
+		35150D330A6D0A5D41166597 /* chap-md5.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/netif/ppp/chap-md5.c; sourceTree = "<group>"; };
+		9818EDB205935EC009D622E1 /* chap-new.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/netif/ppp/chap-new.c; sourceTree = "<group>"; };
+		DD02C3D691CFE5FE2C993A0B /* chap_ms.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/netif/ppp/chap_ms.c; sourceTree = "<group>"; };
+		22B65D4C6DB551A0FB5E51DC /* demand.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/netif/ppp/demand.c; sourceTree = "<group>"; };
+		A01868A066EFDDFA3DBB2E7A /* eap.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/netif/ppp/eap.c; sourceTree = "<group>"; };
+		312CB9BDF96BC5944EE8A3E6 /* ecp.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/netif/ppp/ecp.c; sourceTree = "<group>"; };
+		7E7890B36E669BB21929F799 /* eui64.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/netif/ppp/eui64.c; sourceTree = "<group>"; };
+		DF9AE5A8834EDF70AD5DE4A2 /* fsm.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/netif/ppp/fsm.c; sourceTree = "<group>"; };
+		8B55941AC4F67DD43D5EFDEB /* ipcp.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/netif/ppp/ipcp.c; sourceTree = "<group>"; };
+		6C2900009649DE913282E424 /* ipv6cp.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/netif/ppp/ipv6cp.c; sourceTree = "<group>"; };
+		5B77319D2BF028EB34B4348A /* lcp.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/netif/ppp/lcp.c; sourceTree = "<group>"; };
+		36567F9FC115BC6DFA1578CA /* magic.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/netif/ppp/magic.c; sourceTree = "<group>"; };
+		A84B0707CF411528B960AF20 /* mppe.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/netif/ppp/mppe.c; sourceTree = "<group>"; };
+		41B4678B2321BF1D3A64D9A7 /* multilink.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/netif/ppp/multilink.c; sourceTree = "<group>"; };
+		FC6BC06A1C66542023829669 /* arc4.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/netif/ppp/polarssl/arc4.c; sourceTree = "<group>"; };
+		AFB5EA2486C98AD0DCE01E7F /* des.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/netif/ppp/polarssl/des.c; sourceTree = "<group>"; };
+		D454CF5727C874092B21905E /* md4.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/netif/ppp/polarssl/md4.c; sourceTree = "<group>"; };
+		69C68A953F83DFB43C96775B /* md5.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/netif/ppp/polarssl/md5.c; sourceTree = "<group>"; };
+		12F244A8359AE2B90AA306A9 /* sha1.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/netif/ppp/polarssl/sha1.c; sourceTree = "<group>"; };
+		1C4DBDFCD360BCAADB8877B1 /* ppp.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/netif/ppp/ppp.c; sourceTree = "<group>"; };
+		8A82FF2FB236252088E834AE /* pppapi.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/netif/ppp/pppapi.c; sourceTree = "<group>"; };
+		C96F216EE686974009B1E631 /* pppcrypt.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/netif/ppp/pppcrypt.c; sourceTree = "<group>"; };
+		43ACB60EF481999D1056D89A /* pppoe.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/netif/ppp/pppoe.c; sourceTree = "<group>"; };
+		3B483B9DFABB00E3C1B635DA /* pppol2tp.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/netif/ppp/pppol2tp.c; sourceTree = "<group>"; };
+		F10B37A8DC6622EC56620349 /* pppos.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/netif/ppp/pppos.c; sourceTree = "<group>"; };
+		DDB52169EFD4667DE0E15EA1 /* upap.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/netif/ppp/upap.c; sourceTree = "<group>"; };
+		36007DED8BA291C88843A238 /* utils.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/netif/ppp/utils.c; sourceTree = "<group>"; };
+		89BCCE066F4918B547105F8A /* vj.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/netif/ppp/vj.c; sourceTree = "<group>"; };
+		0B006723153338CD632BB1EF /* slipif.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/netif/slipif.c; sourceTree = "<group>"; };
+		FC73462D7CAA95851271BB61 /* zepif.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/netif/zepif.c; sourceTree = "<group>"; };
+		6AC5371E6D1A77446E69DFB1 /* mem.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/ports/lib/mem.c; sourceTree = "<group>"; };
+		3D2AC834E7AFB2A320D24EA3 /* perf.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/ports/unix/lib/perf.c; sourceTree = "<group>"; };
+		B8CA93B7A90E0B994E45EAA6 /* sys_arch.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/ports/unix/lib/sys_arch.c; sourceTree = "<group>"; };
+		A5677DC32F58C89DA0ABF54D /* fifo.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/ports/unix/netif/fifo.c; sourceTree = "<group>"; };
+		F3628CBE0916261376659F4D /* list.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/ports/unix/netif/list.c; sourceTree = "<group>"; };
+		99D0645F00BC928C6C4C92C4 /* pcapif.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/ports/unix/netif/pcapif.c; sourceTree = "<group>"; };
+		16573BD7DC0799264D90A627 /* sio.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/ports/unix/netif/sio.c; sourceTree = "<group>"; };
+		EBF91C65307A6202C84480F9 /* tapif.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/ports/unix/netif/tapif.c; sourceTree = "<group>"; };
+		3C4C0EB1CACE7CF5CC0F24BE /* sys_arch.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/ports/win32/lib/sys_arch.c; sourceTree = "<group>"; };
+		E809D6E89D5883A4326288C1 /* sio.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/lwip/src/ports/win32/netif/sio.c; sourceTree = "<group>"; };
+		D025E1D20BA1598F221FE2CF /* api.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/yaml/src/api.c; sourceTree = "<group>"; };
+		798C7A94EC7C171DCD08719A /* dumper.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/yaml/src/dumper.c; sourceTree = "<group>"; };
+		66FC3B6795D1C54D77540D8E /* emitter.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/yaml/src/emitter.c; sourceTree = "<group>"; };
+		1E57A70C3F5D8031613AFD4A /* loader.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/yaml/src/loader.c; sourceTree = "<group>"; };
+		10727835B469652B4E288D02 /* parser.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/yaml/src/parser.c; sourceTree = "<group>"; };
+		A6A759F398FA1EBD05E885A4 /* reader.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/yaml/src/reader.c; sourceTree = "<group>"; };
+		E3D8F1B67D62FE9BF9A0C014 /* scanner.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/yaml/src/scanner.c; sourceTree = "<group>"; };
+		5B13F9D1E7E49A31505C4658 /* writer.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ../android/hev-socks5-tunnel/third-part/yaml/src/writer.c; sourceTree = "<group>"; };
+		B73BD7965D255EDAAC6A4472 /* PacketTunnelProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TunnelExtension/PacketTunnelProvider.swift; sourceTree = "<group>"; };
+		12C7229EAFBBFD6AA9C5AE3F /* hev-bridge.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = TunnelExtension/hev-bridge.c; sourceTree = "<group>"; };
+		A569DFB8703FDDC27C3CDAFB /* hev-bridge.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TunnelExtension/hev-bridge.h; sourceTree = "<group>"; };
+		3EB014E6C7A4281F963113D8 /* ArmanCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = Frameworks/ArmanCore.framework; sourceTree = "<group>"; };
+		95FEAC667C4155091E737E27 /* TunnelExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = TunnelExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		889F8076017056314611F8FD /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = TunnelExtension/Info.plist; sourceTree = "<group>"; };
+		E55BCFFBF107214B396B39BF /* TunnelExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TunnelExtension/TunnelExtension.entitlements; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		97C146EB1CF9000F007C117D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DB12DEAE466C151A66B65C92 /* ArmanCore.framework in Frameworks */,
+				78A318202AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		125689229C4B5F8DCD77290F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9E6A06964087B05079FA8699 /* ArmanCore.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		331C8082294A63A400263BE5 /* RunnerTests */ = {
+			isa = PBXGroup;
+			children = (
+				331C807B294A618700263BE5 /* RunnerTests.swift */,
+			);
+			path = RunnerTests;
+			sourceTree = "<group>";
+		};
+		9740EEB11CF90186004384FC /* Flutter */ = {
+			isa = PBXGroup;
+			children = (
+				78E0A7A72DC9AD7400C4905E /* FlutterGeneratedPluginSwiftPackage */,
+				3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */,
+				9740EEB21CF90195004384FC /* Debug.xcconfig */,
+				7AFA3C8E1D35360C0083082E /* Release.xcconfig */,
+				9740EEB31CF90195004384FC /* Generated.xcconfig */,
+			);
+			name = Flutter;
+			sourceTree = "<group>";
+		};
+		97C146E51CF9000F007C117D = {
+			isa = PBXGroup;
+			children = (
+				9740EEB11CF90186004384FC /* Flutter */,
+				97C146F01CF9000F007C117D /* Runner */,
+				97C146EF1CF9000F007C117D /* Products */,
+				331C8082294A63A400263BE5 /* RunnerTests */,
+				9641BE419B55858B97E74E8C /* TunnelExtension */,
+			);
+			sourceTree = "<group>";
+		};
+		97C146EF1CF9000F007C117D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				97C146EE1CF9000F007C117D /* Runner.app */,
+				331C8081294A63A400263BE5 /* RunnerTests.xctest */,
+				95FEAC667C4155091E737E27 /* TunnelExtension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		97C146F01CF9000F007C117D /* Runner */ = {
+			isa = PBXGroup;
+			children = (
+				97C146FA1CF9000F007C117D /* Main.storyboard */,
+				97C146FD1CF9000F007C117D /* Assets.xcassets */,
+				97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */,
+				97C147021CF9000F007C117D /* Info.plist */,
+				1498D2321E8E86230040F4C2 /* GeneratedPluginRegistrant.h */,
+				1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */,
+				74858FAE1ED2DC5600515810 /* AppDelegate.swift */,
+				7884E8672EC3CC0400C636F2 /* SceneDelegate.swift */,
+				74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */,
+			);
+			path = Runner;
+			sourceTree = "<group>";
+		};
+		EC3B5D3585749E98DD0F41C7 /* TunnelEngine */ = {
+			isa = PBXGroup;
+			children = (
+				18ECB9BA3B6F24818D918E17 /* hev-rbtree.c */,
+				150749F2EA527E8682F99862 /* hev-socks5-authenticator.c */,
+				01670995606B7BB65D967AA9 /* hev-socks5-client-tcp.c */,
+				04C4E0EFED8106571EEC4C90 /* hev-socks5-client-udp.c */,
+				2CB8BCF13E1B7FC8564D8A3E /* hev-socks5-client.c */,
+				178E674E1FCCC9E70E25A641 /* hev-socks5-logger.c */,
+				2A1E3DF475BC58A2CE27ACA7 /* hev-socks5-misc.c */,
+				E67051059E6B8A26901D06AF /* hev-socks5-server.c */,
+				ACA15F23D79BEFBCDD6A65D2 /* hev-socks5-tcp.c */,
+				6D4D9CC71CAC0FF588584444 /* hev-socks5-udp.c */,
+				98C7B7F3DB258A2FB11978E7 /* hev-socks5-user.c */,
+				519C4DC366C1DC8D2095CA61 /* hev-socks5.c */,
+				9219AC02D6A79BD487B02106 /* hev-config.c */,
+				95036758F00849570C4C383B /* hev-main.c */,
+				E5E86D3962412E964A141913 /* hev-mapped-dns.c */,
+				B758CABD28998EA536636FE4 /* hev-socks5-session-tcp.c */,
+				A64221FCFC2D90E1E6518994 /* hev-socks5-session-udp.c */,
+				12E14A0A934ACB34DB92AABF /* hev-socks5-session.c */,
+				DB76C62188E56A64CB9DBBD8 /* hev-socks5-tunnel.c */,
+				ACD35D4D24E0E3C533BE8ACF /* hev-tunnel-freebsd.c */,
+				2B391B7A635DA1D0CD71E6B1 /* hev-tunnel-linux.c */,
+				909975F234497B4F5061A0BE /* hev-tunnel-macos.c */,
+				6789200679F08A73DECF8660 /* hev-tunnel-netbsd.c */,
+				A5CD025C82BE97CA9C965FDB /* hev-tunnel-windows.c */,
+				868D821999F345D470EC362B /* hev-exec.c */,
+				3267F6DA664C06B832140139 /* hev-list.c */,
+				0174ADBDEC4355C3D3E05399 /* hev-logger.c */,
+				AD710C3C6A7A637FE0B1B714 /* hev-ring-buffer.c */,
+				C0817555E1E2A85A88C7746E /* hev-utils.c */,
+				18ECB9BA3B6F24818D918E17 /* hev-rbtree.c */,
+				150749F2EA527E8682F99862 /* hev-socks5-authenticator.c */,
+				01670995606B7BB65D967AA9 /* hev-socks5-client-tcp.c */,
+				04C4E0EFED8106571EEC4C90 /* hev-socks5-client-udp.c */,
+				2CB8BCF13E1B7FC8564D8A3E /* hev-socks5-client.c */,
+				178E674E1FCCC9E70E25A641 /* hev-socks5-logger.c */,
+				2A1E3DF475BC58A2CE27ACA7 /* hev-socks5-misc.c */,
+				E67051059E6B8A26901D06AF /* hev-socks5-server.c */,
+				ACA15F23D79BEFBCDD6A65D2 /* hev-socks5-tcp.c */,
+				6D4D9CC71CAC0FF588584444 /* hev-socks5-udp.c */,
+				98C7B7F3DB258A2FB11978E7 /* hev-socks5-user.c */,
+				519C4DC366C1DC8D2095CA61 /* hev-socks5.c */,
+				868D821999F345D470EC362B /* hev-exec.c */,
+				3267F6DA664C06B832140139 /* hev-list.c */,
+				0174ADBDEC4355C3D3E05399 /* hev-logger.c */,
+				AD710C3C6A7A637FE0B1B714 /* hev-ring-buffer.c */,
+				C0817555E1E2A85A88C7746E /* hev-utils.c */,
+				2A5637B63E16FDCA7B2CBE75 /* hev-task-aide.c */,
+				9CAE443368AE01AC5196232D /* hev-task-system-schedule.c */,
+				28DE0F43230BF1A0D7B96CA1 /* hev-task-system.c */,
+				6F6B77CA05DA67DC7BD077A9 /* hev-task-io-reactor-epoll.c */,
+				B0563C0DFAA57FA6CDDEF921 /* hev-task-io-reactor-iocp.c */,
+				A9183D8220AACE48AAD83A26 /* hev-task-io-reactor-kqueue.c */,
+				CDF44E10062C1A6975982D11 /* hev-task-channel-select.c */,
+				DE0D217DA9E091D0637BC3FD /* hev-task-channel.c */,
+				B8E74F833608CC1EE957D71F /* hev-task-cond.c */,
+				5D24EEFBB82626FC7017A8ED /* hev-task-mutex.c */,
+				49439910EAED240A93718136 /* hev-task-call.c */,
+				2548B577BDCFA77137C89AE0 /* hev-task-executer.c */,
+				75FA3C32974BA0986B1628D1 /* hev-task-stack-heap.c */,
+				0941D8276BFC37888131EE4C /* hev-task-stack-mmap.c */,
+				BAB88363CAE53FEB0C510B2B /* hev-task-stack.c */,
+				FE1ED0EAA1B157ECCEDA2946 /* hev-task.c */,
+				304A1E03DB7605CD34F90402 /* hev-task-timer.c */,
+				0D477A6FAE8100C53BDBC427 /* hev-task-dns-proxy.c */,
+				D7EE225852DC0792CC0D384D /* hev-task-dns.c */,
+				7C7021B5D7A835D44CF61CCF /* hev-task-io.c */,
+				83973AA3812B9C473D5D1EF9 /* hev-circular-buffer.c */,
+				A672A0B50ECD7BD01DF202F1 /* hev-task-io-pipe.c */,
+				6232B305985B38399544D0C7 /* hev-task-io-poll.c */,
+				C7522E48ABE6CEE0D3FF53AC /* hev-task-io-socket.c */,
+				8B0AB67F1710F79600391A89 /* hev-list.c */,
+				935EDD8CBEBEF9EE3B90F37F /* hev-object-atomic.c */,
+				3766FC69A9CA6570192D769E /* hev-object.c */,
+				F24F97CF7088D88829276DA0 /* hev-rbtree-cached.c */,
+				A1565C778C19BCC1365946A2 /* hev-rbtree.c */,
+				87DE7876DA966FC82CF2A1CB /* hev-memory-allocator-api.c */,
+				3AF6E3B5DF5F6E4AF3095B8A /* hev-memory-allocator.c */,
+				7E8DFF2965F4A1D611CDE338 /* hev-memory-allocator-simple.c */,
+				E1D11BF751E198E3114A4D88 /* hev-memory-allocator-slice.c */,
+				466D5124EB304C196C5256FA /* api_lib.c */,
+				C64709F7C534B46F5DE03CA9 /* api_msg.c */,
+				77F6E6484DAF3564D033F586 /* err.c */,
+				0692B7920B6D1B8CE64231A4 /* if_api.c */,
+				C279C119DD1F33C20017CF03 /* netbuf.c */,
+				EB61EB5A4242FA07074277EF /* netdb.c */,
+				4F0CC5F918BB1DEFD01FF39D /* netifapi.c */,
+				E98B454A865126AFB753A189 /* sockets.c */,
+				0CA4DCF784FE135A4690FC62 /* tcpip.c */,
+				700DEE3C7F0A4DC67692F6E6 /* altcp.c */,
+				C1B9AAC3BEC59CA52B2E07B3 /* altcp_alloc.c */,
+				058C83A68084BA8FA28ECA23 /* altcp_tcp.c */,
+				66D6D9459C03BE0F53B866EB /* def.c */,
+				31B05E1CDD9F15FE5B91E051 /* dns.c */,
+				883C48FFE57CE8A28F878DC1 /* inet_chksum.c */,
+				94DA68EBE7B9644DFD84614A /* init.c */,
+				FA9C26C9C0940A6A708AD428 /* ip.c */,
+				A10F742C89C77F729ED622A9 /* acd.c */,
+				F74DEEA6B25F3EED5ED94304 /* autoip.c */,
+				F54D6E3CFC670C86BCCFDB52 /* dhcp.c */,
+				575EF855CA578A9B49CBF5B5 /* etharp.c */,
+				DC5643A294F372EEC7B7B318 /* icmp.c */,
+				2F2334E4DC8AF677AC4AA6B1 /* igmp.c */,
+				0F92DA2669EBAEF217C14F01 /* ip4.c */,
+				CACD3FA3C7AC8FB709887589 /* ip4_addr.c */,
+				BE3D4C7EA30175EED5626647 /* ip4_frag.c */,
+				3ABC8AF02FF7317C3AE39A27 /* dhcp6.c */,
+				AC4B92E14A8455C7C7EBD668 /* ethip6.c */,
+				A1EB8F111842A0B40005BF60 /* icmp6.c */,
+				7DE6B8F2761DA7FD3BCBE0A8 /* inet6.c */,
+				0EE8BE8E2D7FD62721445CAD /* ip6.c */,
+				AF866E6269496DE9A2D3C7B1 /* ip6_addr.c */,
+				66BF15A447B1D01D29B713E9 /* ip6_frag.c */,
+				9024455D193BC458404AC947 /* mld6.c */,
+				04A102E884E5B71642305ABF /* nd6.c */,
+				8239308AD8178CE21B5D155B /* mem.c */,
+				F979720AD4D474C1C04DAD3F /* memp.c */,
+				CF293F7E36A8343C191E6DBF /* netif.c */,
+				CD8E51A6199C020F36D2B26E /* pbuf.c */,
+				B3B7C82AABA2A278B99BD3C7 /* raw.c */,
+				D32B4A2FC3363311E54934B7 /* stats.c */,
+				E6A63BDE80B2BB39F3CC538A /* sys.c */,
+				084E885E9E92255D4C7032FA /* tcp.c */,
+				6602501D399D24CC8A9FE5B3 /* tcp_in.c */,
+				9F82FFF31182679732EE79F9 /* tcp_out.c */,
+				3A3897FFF2418D1C0DA8E0F5 /* timeouts.c */,
+				6F8003510C4A35B2F013FEB2 /* udp.c */,
+				A2B697957E9E10544C981CB9 /* bridgeif.c */,
+				2007C39D35596454ED3EE966 /* bridgeif_fdb.c */,
+				2629DE5370FC3F91B88D10ED /* ethernet.c */,
+				05CAED65AF46C7CBB1CC38B6 /* lowpan6.c */,
+				37D4C9930941C1EF66086286 /* lowpan6_ble.c */,
+				3820BF67F2758BE3D03FD232 /* lowpan6_common.c */,
+				B6003545D27B70CB2C3C4B88 /* auth.c */,
+				07F8E0A8C1DC034F15689919 /* ccp.c */,
+				35150D330A6D0A5D41166597 /* chap-md5.c */,
+				9818EDB205935EC009D622E1 /* chap-new.c */,
+				DD02C3D691CFE5FE2C993A0B /* chap_ms.c */,
+				22B65D4C6DB551A0FB5E51DC /* demand.c */,
+				A01868A066EFDDFA3DBB2E7A /* eap.c */,
+				312CB9BDF96BC5944EE8A3E6 /* ecp.c */,
+				7E7890B36E669BB21929F799 /* eui64.c */,
+				DF9AE5A8834EDF70AD5DE4A2 /* fsm.c */,
+				8B55941AC4F67DD43D5EFDEB /* ipcp.c */,
+				6C2900009649DE913282E424 /* ipv6cp.c */,
+				5B77319D2BF028EB34B4348A /* lcp.c */,
+				36567F9FC115BC6DFA1578CA /* magic.c */,
+				A84B0707CF411528B960AF20 /* mppe.c */,
+				41B4678B2321BF1D3A64D9A7 /* multilink.c */,
+				FC6BC06A1C66542023829669 /* arc4.c */,
+				AFB5EA2486C98AD0DCE01E7F /* des.c */,
+				D454CF5727C874092B21905E /* md4.c */,
+				69C68A953F83DFB43C96775B /* md5.c */,
+				12F244A8359AE2B90AA306A9 /* sha1.c */,
+				1C4DBDFCD360BCAADB8877B1 /* ppp.c */,
+				8A82FF2FB236252088E834AE /* pppapi.c */,
+				C96F216EE686974009B1E631 /* pppcrypt.c */,
+				43ACB60EF481999D1056D89A /* pppoe.c */,
+				3B483B9DFABB00E3C1B635DA /* pppol2tp.c */,
+				F10B37A8DC6622EC56620349 /* pppos.c */,
+				DDB52169EFD4667DE0E15EA1 /* upap.c */,
+				36007DED8BA291C88843A238 /* utils.c */,
+				89BCCE066F4918B547105F8A /* vj.c */,
+				0B006723153338CD632BB1EF /* slipif.c */,
+				FC73462D7CAA95851271BB61 /* zepif.c */,
+				6AC5371E6D1A77446E69DFB1 /* mem.c */,
+				3D2AC834E7AFB2A320D24EA3 /* perf.c */,
+				B8CA93B7A90E0B994E45EAA6 /* sys_arch.c */,
+				A5677DC32F58C89DA0ABF54D /* fifo.c */,
+				F3628CBE0916261376659F4D /* list.c */,
+				99D0645F00BC928C6C4C92C4 /* pcapif.c */,
+				16573BD7DC0799264D90A627 /* sio.c */,
+				EBF91C65307A6202C84480F9 /* tapif.c */,
+				3C4C0EB1CACE7CF5CC0F24BE /* sys_arch.c */,
+				E809D6E89D5883A4326288C1 /* sio.c */,
+				D025E1D20BA1598F221FE2CF /* api.c */,
+				798C7A94EC7C171DCD08719A /* dumper.c */,
+				66FC3B6795D1C54D77540D8E /* emitter.c */,
+				1E57A70C3F5D8031613AFD4A /* loader.c */,
+				10727835B469652B4E288D02 /* parser.c */,
+				A6A759F398FA1EBD05E885A4 /* reader.c */,
+				E3D8F1B67D62FE9BF9A0C014 /* scanner.c */,
+				5B13F9D1E7E49A31505C4658 /* writer.c */,
+				12C7229EAFBBFD6AA9C5AE3F /* hev-bridge.c */,
+				A569DFB8703FDDC27C3CDAFB /* hev-bridge.h */,
+		);
+			name = TunnelEngine;
+			sourceTree = "<group>";
+		};
+		9641BE419B55858B97E74E8C /* TunnelExtension */ = {
+			isa = PBXGroup;
+			children = (
+				B73BD7965D255EDAAC6A4472 /* PacketTunnelProvider.swift */,
+				A569DFB8703FDDC27C3CDAFB /* hev-bridge.h */,
+				12C7229EAFBBFD6AA9C5AE3F /* hev-bridge.c */,
+				889F8076017056314611F8FD /* Info.plist */,
+				E55BCFFBF107214B396B39BF /* TunnelExtension.entitlements */,
+				EC3B5D3585749E98DD0F41C7 /* TunnelEngine */,
+			);
+			name = TunnelExtension;
+			sourceTree = "<group>";
+		};
+
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		331C8080294A63A400263BE5 /* RunnerTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 331C8087294A63A400263BE5 /* Build configuration list for PBXNativeTarget "RunnerTests" */;
+			buildPhases = (
+				331C807D294A63A400263BE5 /* Sources */,
+				331C807F294A63A400263BE5 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				331C8086294A63A400263BE5 /* PBXTargetDependency */,
+			);
+			name = RunnerTests;
+			productName = RunnerTests;
+			productReference = 331C8081294A63A400263BE5 /* RunnerTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		97C146ED1CF9000F007C117D /* Runner */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 97C147051CF9000F007C117D /* Build configuration list for PBXNativeTarget "Runner" */;
+			buildPhases = (
+				9740EEB61CF901F6004384FC /* Run Script */,
+				97C146EA1CF9000F007C117D /* Sources */,
+				97C146EB1CF9000F007C117D /* Frameworks */,
+				97C146EC1CF9000F007C117D /* Resources */,
+				9705A1C41CF9048500538489 /* Embed Frameworks */,
+				3B06AD1E1E4923F5004D2608 /* Thin Binary */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Runner;
+			packageProductDependencies = (
+				78A3181F2AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage */,
+			);
+			productName = Runner;
+			productReference = 97C146EE1CF9000F007C117D /* Runner.app */;
+			productType = "com.apple.product-type.application";
+		};
+		5C41E9C2DE0A5BD0789D5822 /* TunnelExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 366E3EF4E0E35C8F3090BDC6 /* Build configuration list for PBXNativeTarget "TunnelExtension" */;
+			buildPhases = (
+				0D88427832717B361EB66849 /* Sources */,
+				125689229C4B5F8DCD77290F /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TunnelExtension;
+			productName = TunnelExtension;
+			productReference = 95FEAC667C4155091E737E27 /* TunnelExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		97C146E61CF9000F007C117D /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1510;
+				ORGANIZATIONNAME = "";
+				TargetAttributes = {
+					331C8080294A63A400263BE5 = {
+						CreatedOnToolsVersion = 14.0;
+						TestTargetID = 97C146ED1CF9000F007C117D;
+					};
+					5C41E9C2DE0A5BD0789D5822 = {
+						CreatedOnToolsVersion = 14.0;
+					};
+					97C146ED1CF9000F007C117D = {
+						CreatedOnToolsVersion = 7.3.1;
+						LastSwiftMigration = 1100;
+					};
+				};
+			};
+			buildConfigurationList = 97C146E91CF9000F007C117D /* Build configuration list for PBXProject "Runner" */;
+			compatibilityVersion = "Xcode 9.3";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 97C146E51CF9000F007C117D;
+			packageReferences = (
+				781AD8BC2B33823900A9FFBB /* XCLocalSwiftPackageReference "Flutter/ephemeral/Packages/FlutterGeneratedPluginSwiftPackage" */,
+			);
+			productRefGroup = 97C146EF1CF9000F007C117D /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				97C146ED1CF9000F007C117D /* Runner */,
+				5C41E9C2DE0A5BD0789D5822 /* TunnelExtension */,
+				331C8080294A63A400263BE5 /* RunnerTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		331C807F294A63A400263BE5 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		97C146EC1CF9000F007C117D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */,
+				3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */,
+				97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */,
+				97C146FC1CF9000F007C117D /* Main.storyboard in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		3B06AD1E1E4923F5004D2608 /* Thin Binary */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"${TARGET_BUILD_DIR}/${INFOPLIST_PATH}",
+			);
+			name = "Thin Binary";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "/bin/sh \"$FLUTTER_ROOT/packages/flutter_tools/bin/xcode_backend.sh\" embed_and_thin";
+		};
+		9740EEB61CF901F6004384FC /* Run Script */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Run Script";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "/bin/sh \"$FLUTTER_ROOT/packages/flutter_tools/bin/xcode_backend.sh\" build";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		331C807D294A63A400263BE5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				331C808B294A63AB00263BE5 /* RunnerTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		97C146EA1CF9000F007C117D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */,
+				1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */,
+				7884E8682EC3CC0700C636F2 /* SceneDelegate.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0D88427832717B361EB66849 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E56CCE9B3B4F7CF43D0B27B8 /* hev-rbtree.c in Sources */,
+				20AA38816B20CB9049A30E04 /* hev-socks5-authenticator.c in Sources */,
+				AD8F2BDAFE21FDDB1068784E /* hev-socks5-client-tcp.c in Sources */,
+				48AF72836940818A828DD2EE /* hev-socks5-client-udp.c in Sources */,
+				BBDE69325344B3BA421574FF /* hev-socks5-client.c in Sources */,
+				B21AC6CBFC36558D51F37523 /* hev-socks5-logger.c in Sources */,
+				8A7542A2345089E02DCB60F5 /* hev-socks5-misc.c in Sources */,
+				4ACE449745D80DD79F31BDFB /* hev-socks5-server.c in Sources */,
+				2089CEA7CF1F4A6C114D40F3 /* hev-socks5-tcp.c in Sources */,
+				5D000D5858DE5BEA5F783710 /* hev-socks5-udp.c in Sources */,
+				FAC6274674A5C3EE4C845275 /* hev-socks5-user.c in Sources */,
+				335FBCADD361D6B0F05B19C7 /* hev-socks5.c in Sources */,
+				0D5FB6188B3F046B43A24A2C /* hev-config.c in Sources */,
+				37946B7D70DC563E149A2596 /* hev-main.c in Sources */,
+				7D5FBD3F7B8F9BD9F64ACE09 /* hev-mapped-dns.c in Sources */,
+				3C74B8D324878C2FFA0391DE /* hev-socks5-session-tcp.c in Sources */,
+				0E94B24C8F40803D99495225 /* hev-socks5-session-udp.c in Sources */,
+				D558B2B56B7B5DF2ED37BC86 /* hev-socks5-session.c in Sources */,
+				40A1FD220609A7E1EC0FB343 /* hev-socks5-tunnel.c in Sources */,
+				8FBEC7803EACF25E51608685 /* hev-tunnel-freebsd.c in Sources */,
+				838EDE6CB1FFA9937688027D /* hev-tunnel-linux.c in Sources */,
+				BBBDB784D75C396CDB29E9FA /* hev-tunnel-macos.c in Sources */,
+				D444E58690F57D52C07A5999 /* hev-tunnel-netbsd.c in Sources */,
+				234D5869DBB28D66CAF3B707 /* hev-tunnel-windows.c in Sources */,
+				C983F8C48FD0C052645629B9 /* hev-exec.c in Sources */,
+				64BA35A5F56EB761263421AB /* hev-list.c in Sources */,
+				F6017474616CC4CCBB7756FA /* hev-logger.c in Sources */,
+				108A52BE57F08F2C00B02D62 /* hev-ring-buffer.c in Sources */,
+				7AFD41FFED83AAFE3E3AB254 /* hev-utils.c in Sources */,
+				E56CCE9B3B4F7CF43D0B27B8 /* hev-rbtree.c in Sources */,
+				20AA38816B20CB9049A30E04 /* hev-socks5-authenticator.c in Sources */,
+				AD8F2BDAFE21FDDB1068784E /* hev-socks5-client-tcp.c in Sources */,
+				48AF72836940818A828DD2EE /* hev-socks5-client-udp.c in Sources */,
+				BBDE69325344B3BA421574FF /* hev-socks5-client.c in Sources */,
+				B21AC6CBFC36558D51F37523 /* hev-socks5-logger.c in Sources */,
+				8A7542A2345089E02DCB60F5 /* hev-socks5-misc.c in Sources */,
+				4ACE449745D80DD79F31BDFB /* hev-socks5-server.c in Sources */,
+				2089CEA7CF1F4A6C114D40F3 /* hev-socks5-tcp.c in Sources */,
+				5D000D5858DE5BEA5F783710 /* hev-socks5-udp.c in Sources */,
+				FAC6274674A5C3EE4C845275 /* hev-socks5-user.c in Sources */,
+				335FBCADD361D6B0F05B19C7 /* hev-socks5.c in Sources */,
+				C983F8C48FD0C052645629B9 /* hev-exec.c in Sources */,
+				64BA35A5F56EB761263421AB /* hev-list.c in Sources */,
+				F6017474616CC4CCBB7756FA /* hev-logger.c in Sources */,
+				108A52BE57F08F2C00B02D62 /* hev-ring-buffer.c in Sources */,
+				7AFD41FFED83AAFE3E3AB254 /* hev-utils.c in Sources */,
+				060DDF815927C14EAC792E61 /* hev-task-aide.c in Sources */,
+				7C104A04C5517BC093E11B04 /* hev-task-system-schedule.c in Sources */,
+				FFD308E913E7A5B1D85AF8A3 /* hev-task-system.c in Sources */,
+				A57F159C1FA6164CEDE12F3F /* hev-task-io-reactor-epoll.c in Sources */,
+				6478BA7490DB6D9D1C167100 /* hev-task-io-reactor-iocp.c in Sources */,
+				1A240DC90F01086273E63BD6 /* hev-task-io-reactor-kqueue.c in Sources */,
+				F4531115148021ACB693CAE2 /* hev-task-channel-select.c in Sources */,
+				832FB1D52E5B2B5C140BDBFB /* hev-task-channel.c in Sources */,
+				453D395F060E04F1AEC87740 /* hev-task-cond.c in Sources */,
+				B683BCB42C4941FCD0069190 /* hev-task-mutex.c in Sources */,
+				9163478FAF52870305AB8B14 /* hev-task-call.c in Sources */,
+				0D5008512D90830AAFE874F6 /* hev-task-executer.c in Sources */,
+				AF181E098DAD37F7DA94257A /* hev-task-stack-heap.c in Sources */,
+				5D01D6D01D8AC817944F5D0D /* hev-task-stack-mmap.c in Sources */,
+				B24466A6ADF686CACA9841CD /* hev-task-stack.c in Sources */,
+				0AEFDA5EE0040F849173314F /* hev-task.c in Sources */,
+				CC45CB529AA5335969DE86C6 /* hev-task-timer.c in Sources */,
+				6A0DD47D62122BD6889A06CC /* hev-task-dns-proxy.c in Sources */,
+				015D5A0F00701993A32318E8 /* hev-task-dns.c in Sources */,
+				D91E01E60604385DBD689067 /* hev-task-io.c in Sources */,
+				9F3FDBE7839224A216ACB548 /* hev-circular-buffer.c in Sources */,
+				C3545ACCCC81B09236A94304 /* hev-task-io-pipe.c in Sources */,
+				00C70815DF5918FEA9656BD0 /* hev-task-io-poll.c in Sources */,
+				A5937B4741D065E3802D3ACC /* hev-task-io-socket.c in Sources */,
+				0AF3F685BC48AFA6E9C5D100 /* hev-list.c in Sources */,
+				96B7B41621F5281E67F825FE /* hev-object-atomic.c in Sources */,
+				EC6D8EBBA5E035E019693629 /* hev-object.c in Sources */,
+				571ADAB50238A1A22CB32A1C /* hev-rbtree-cached.c in Sources */,
+				AF3C60FBD86C5A91F0ECEFB6 /* hev-rbtree.c in Sources */,
+				69EA76606FD264188B129E22 /* hev-memory-allocator-api.c in Sources */,
+				911E377D359C2C0F078B4669 /* hev-memory-allocator.c in Sources */,
+				C2F8C6B75EF9E9705D5A79F5 /* hev-memory-allocator-simple.c in Sources */,
+				84FE213FCF6909DA3743A38B /* hev-memory-allocator-slice.c in Sources */,
+				481C5F32065251650A285529 /* api_lib.c in Sources */,
+				224B8A234651C812E306F9E3 /* api_msg.c in Sources */,
+				443EA51AAB94EFDBAB42E649 /* err.c in Sources */,
+				B8DCC6CEB6AC9015D76C6C06 /* if_api.c in Sources */,
+				B473177CBB0BCAA1BAA38C47 /* netbuf.c in Sources */,
+				A88E857BFC65E333B14E8FC6 /* netdb.c in Sources */,
+				DE5F25A5342B0A39ACA152F6 /* netifapi.c in Sources */,
+				67DA17DC9D9068A67E608E63 /* sockets.c in Sources */,
+				EF54E59CF986851E4946C723 /* tcpip.c in Sources */,
+				644F26C53B0A52BFBE52ED23 /* altcp.c in Sources */,
+				CE45BB30665F3F1A06348C28 /* altcp_alloc.c in Sources */,
+				C8E4CAEB3F439D17E0199AA7 /* altcp_tcp.c in Sources */,
+				672BF2A30D0708EBC137CC7A /* def.c in Sources */,
+				D03EC0243B34AE5850CCF0FF /* dns.c in Sources */,
+				8F50015FDD773BF29859EEF5 /* inet_chksum.c in Sources */,
+				4D56E08FBF6567F4704EDEA7 /* init.c in Sources */,
+				CEFA68E806DD85121243A079 /* ip.c in Sources */,
+				1F8F0FABD53F0357B0561881 /* acd.c in Sources */,
+				58397840154316E693C5CD66 /* autoip.c in Sources */,
+				8B74B46F74AA712DDA9B6318 /* dhcp.c in Sources */,
+				EBE2D5F6ED65CF94A9825E19 /* etharp.c in Sources */,
+				BA1B9D70FA118D95A38D02BC /* icmp.c in Sources */,
+				776AA0C1376994A3E757C8C9 /* igmp.c in Sources */,
+				A131F25A947E4BD832345AC5 /* ip4.c in Sources */,
+				FC2243B44397501ABBF28ADB /* ip4_addr.c in Sources */,
+				3942DF71444E8D59E62FAA2A /* ip4_frag.c in Sources */,
+				C041391854253B57E0DB961B /* dhcp6.c in Sources */,
+				5DAAC080369541659F6A1EDE /* ethip6.c in Sources */,
+				AE0C976EE4FCEE026C8C30BC /* icmp6.c in Sources */,
+				AB1AFF1674168BB9A7996D38 /* inet6.c in Sources */,
+				94FCA248E625F422660A913A /* ip6.c in Sources */,
+				2DDF2D47CF68D73F58E4815D /* ip6_addr.c in Sources */,
+				D74A829E52382B3888C04977 /* ip6_frag.c in Sources */,
+				DD9C12054C638CA14F83FCF4 /* mld6.c in Sources */,
+				E574D8591A78A9F346A375BA /* nd6.c in Sources */,
+				92477EA64D7CC879F5EDFF75 /* mem.c in Sources */,
+				91B335C6B9FD4E79B917EEBA /* memp.c in Sources */,
+				0839DB84A3ED723D481EDB25 /* netif.c in Sources */,
+				60FC5E440269FCC07B20D14F /* pbuf.c in Sources */,
+				1F7834A23B0DCC9960D8380F /* raw.c in Sources */,
+				52DEF2E5DE73A367924373EE /* stats.c in Sources */,
+				B41D4DA43717BFD3F86B430F /* sys.c in Sources */,
+				F522053708C834AC09AD81D1 /* tcp.c in Sources */,
+				8CFCCAFB2316666F373527D3 /* tcp_in.c in Sources */,
+				0DD552D98CAECD188A2B024B /* tcp_out.c in Sources */,
+				872C29C83B8D6D986CEAE15B /* timeouts.c in Sources */,
+				ABB09CBF0E9BEBC1FAB92EEE /* udp.c in Sources */,
+				CF55764AD4F439853DE44230 /* bridgeif.c in Sources */,
+				C64BCB48D920C69CE27FCB92 /* bridgeif_fdb.c in Sources */,
+				085F91C3797B52CF6E4B2B79 /* ethernet.c in Sources */,
+				FDB8EE6BDFF5E093239700A1 /* lowpan6.c in Sources */,
+				EEFE1B95D1EA0B454E0DF995 /* lowpan6_ble.c in Sources */,
+				F1C9276991A80EB018DA95AD /* lowpan6_common.c in Sources */,
+				B39FC78E7FB4F427F8C86633 /* auth.c in Sources */,
+				2FEDFF00B3FCF6B1EF086580 /* ccp.c in Sources */,
+				456B24BB2E329E66BEC6D3B9 /* chap-md5.c in Sources */,
+				C27A25AD1A006662F8EEAE35 /* chap-new.c in Sources */,
+				DB2AB287024B1FCAD72D4827 /* chap_ms.c in Sources */,
+				2762E9E463E1D90B49B152DF /* demand.c in Sources */,
+				EE905E3C2BD4F57591EF6E5B /* eap.c in Sources */,
+				5B2B9639637C0C6211BADDA5 /* ecp.c in Sources */,
+				C5CB0BFD1F591BA607DE8941 /* eui64.c in Sources */,
+				EFDD113D0C0FD5357420F70E /* fsm.c in Sources */,
+				24E8FD54D61424303B6E921E /* ipcp.c in Sources */,
+				B0048527956EF9E8CF6BAFAE /* ipv6cp.c in Sources */,
+				C84BFC0C6465A08A939FF1EB /* lcp.c in Sources */,
+				7EE59DB85FE3E67A74DAE56F /* magic.c in Sources */,
+				AB8B6698D8E64ABD4730D4B5 /* mppe.c in Sources */,
+				38F8F721AE6D2AAD6ED0B085 /* multilink.c in Sources */,
+				884D28695671DF44DAE1B089 /* arc4.c in Sources */,
+				7ED220CBE0BCBCB6F2061B13 /* des.c in Sources */,
+				F9A0E9EB22009A26CA8F045E /* md4.c in Sources */,
+				AFE17EC0D788AA55F9405A7B /* md5.c in Sources */,
+				2F8AE3355EF19C6A1F61452F /* sha1.c in Sources */,
+				854CD770CB943DDE0CE40412 /* ppp.c in Sources */,
+				F09BAFD62D72CE0FA748F1A5 /* pppapi.c in Sources */,
+				C70D7F62A5ADED1585E76F00 /* pppcrypt.c in Sources */,
+				92C2FE8762D1545A6C142B6E /* pppoe.c in Sources */,
+				6042BDA1F7D3013863D17ECD /* pppol2tp.c in Sources */,
+				7FE894AB0CE979270AE50A0B /* pppos.c in Sources */,
+				F7910D1F7AE011E76BDD7005 /* upap.c in Sources */,
+				31D2D9B7951B28443D5164B2 /* utils.c in Sources */,
+				9BF4F33217A5A117CBCE11B6 /* vj.c in Sources */,
+				16A6A0E2111E7CFDF603DFBC /* slipif.c in Sources */,
+				8AF6C552FBACD0D03246DD07 /* zepif.c in Sources */,
+				0BF5B3A429178D81C711CE43 /* mem.c in Sources */,
+				1A0BFB3F5E421C60EAB09B58 /* perf.c in Sources */,
+				F843632FB3D3F923AAD7F91A /* sys_arch.c in Sources */,
+				E765B716B776C75C18EBE4C3 /* fifo.c in Sources */,
+				335F5578AB1B3E59A97FBE27 /* list.c in Sources */,
+				30CBDFD1DC02A3D0CCC35340 /* pcapif.c in Sources */,
+				C17BBC33B79BECDA61EB8E70 /* sio.c in Sources */,
+				C4ED0FCE5DAA5C6B497C5ED6 /* tapif.c in Sources */,
+				D951EE19B9846942D2A42478 /* sys_arch.c in Sources */,
+				391FA4608F4C5EA2D2D8336E /* sio.c in Sources */,
+				416FDBD4F841DDF9E9F85529 /* api.c in Sources */,
+				DF92321DAE8D87DAF20F38CF /* dumper.c in Sources */,
+				E694572D3CCE1500870865E1 /* emitter.c in Sources */,
+				5C418BC9DA84946BEF659E59 /* loader.c in Sources */,
+				41B64217D5375BF43AF4D043 /* parser.c in Sources */,
+				983C9FC2A547603C35F16F18 /* reader.c in Sources */,
+				09EC93C3E6C2EE3113FBBC4F /* scanner.c in Sources */,
+				3CF066541F7612B2F38C29ED /* writer.c in Sources */,
+				CDC9F3B6A16B6F19143FF9B2 /* PacketTunnelProvider.swift in Sources */,
+				DC5226C0347CBDF839D61EEE /* hev-bridge.c in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		331C8086294A63A400263BE5 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 97C146ED1CF9000F007C117D /* Runner */;
+			targetProxy = 331C8085294A63A400263BE5 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		97C146FA1CF9000F007C117D /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				97C146FB1CF9000F007C117D /* Base */,
+			);
+			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+		97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				97C147001CF9000F007C117D /* Base */,
+			);
+			name = LaunchScreen.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		249021D3217E4FDB00AE95B9 /* Profile */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Profile;
+		};
+		249021D4217E4FDB00AE95B9 /* Profile */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 7AFA3C8E1D35360C0083082E /* Release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_MODULES = YES;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				ENABLE_BITCODE = NO;
+				INFOPLIST_FILE = Runner/Info.plist;
+				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/Frameworks",
+				);
+
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.arman.firefoxvpn;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
+				SWIFT_OBJC_BRIDGING_HEADER = TunnelExtension/TunnelExtension-Bridging-Header.h;
+				SWIFT_VERSION = 5.0;
+				VERSIONING_SYSTEM = "apple-generic";
+			};
+			name = Profile;
+		};
+		331C8088294A63A400263BE5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.arman.armanVpn.RunnerTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_OBJC_BRIDGING_HEADER = TunnelExtension/TunnelExtension-Bridging-Header.h;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Runner.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Runner";
+			};
+			name = Debug;
+		};
+		331C8089294A63A400263BE5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.arman.armanVpn.RunnerTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_OBJC_BRIDGING_HEADER = TunnelExtension/TunnelExtension-Bridging-Header.h;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Runner.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Runner";
+			};
+			name = Release;
+		};
+		331C808A294A63A400263BE5 /* Profile */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.arman.armanVpn.RunnerTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_OBJC_BRIDGING_HEADER = TunnelExtension/TunnelExtension-Bridging-Header.h;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Runner.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Runner";
+			};
+			name = Profile;
+		};
+		97C147031CF9000F007C117D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		97C147041CF9000F007C117D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		97C147061CF9000F007C117D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 9740EEB21CF90195004384FC /* Debug.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_MODULES = YES;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				ENABLE_BITCODE = NO;
+				INFOPLIST_FILE = Runner/Info.plist;
+				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/Frameworks",
+				);
+
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.arman.firefoxvpn;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_OBJC_BRIDGING_HEADER = TunnelExtension/TunnelExtension-Bridging-Header.h;
+				SWIFT_VERSION = 5.0;
+				VERSIONING_SYSTEM = "apple-generic";
+			};
+			name = Debug;
+		};
+		97C147071CF9000F007C117D /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 7AFA3C8E1D35360C0083082E /* Release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_MODULES = YES;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				ENABLE_BITCODE = NO;
+				INFOPLIST_FILE = Runner/Info.plist;
+				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/Frameworks",
+				);
+
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.arman.firefoxvpn;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
+				SWIFT_OBJC_BRIDGING_HEADER = TunnelExtension/TunnelExtension-Bridging-Header.h;
+				SWIFT_VERSION = 5.0;
+				VERSIONING_SYSTEM = "apple-generic";
+			};
+			name = Release;
+		};
+		11ECC7043DD1CC8AF518FCE9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				"CODE_SIGN_ENTITLEMENTS" = TunnelExtension/TunnelExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/Frameworks",
+				);
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"ENABLE_LIBRARY=1",
+					"FD_SET_DEFINED",
+					"SOCKLEN_T_DEFINED",
+					"ENABLE_STACK_OVERFLOW_DETECTION",
+					"ENABLE_IO_SPLICE_SYSCALL",
+					"CONFIG_STACK_BACKEND=STACK_MMAP",
+					"CONFIG_STACK_OVERFLOW_DETECTION=1",
+					"YAML_VERSION_MAJOR=0",
+					"YAML_VERSION_MINOR=2",
+					"YAML_VERSION_PATCH=5",
+					"YAML_VERSION_STRING=\"0.2.5\"",
+					"$(inherited)",
+				);
+				GENERATE_INFOPLIST_FILE = NO;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/../android/hev-socks5-tunnel/src",
+					"$(SRCROOT)/../android/hev-socks5-tunnel/src/misc",
+					"$(SRCROOT)/../android/hev-socks5-tunnel/src/core/include",
+					"$(SRCROOT)/../android/hev-socks5-tunnel/third-part/yaml/include",
+					"$(SRCROOT)/../android/hev-socks5-tunnel/third-part/yaml/src",
+					"$(SRCROOT)/../android/hev-socks5-tunnel/third-part/lwip/src/include",
+					"$(SRCROOT)/../android/hev-socks5-tunnel/third-part/lwip/src/ports/include",
+					"$(SRCROOT)/../android/hev-socks5-tunnel/third-part/hev-task-system/include",
+					"$(SRCROOT)/../android/hev-socks5-tunnel/third-part/hev-task-system/src",
+				);
+				INFOPLIST_FILE = TunnelExtension/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_INSTALL_PATH = "@executable_path/../../Frameworks";
+				MTL_ENABLE_DEBUG_INFO = NO;
+				PRODUCT_BUNDLE_IDENTIFIER = com.arman.firefoxvpn.tunnel;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_OBJC_BRIDGING_HEADER = TunnelExtension/TunnelExtension-Bridging-Header.h;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VERSIONING_SYSTEM = "apple-generic";
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+
+		6219B0F1C6952C5AB014B68B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				"CODE_SIGN_ENTITLEMENTS" = TunnelExtension/TunnelExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/Frameworks",
+				);
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"ENABLE_LIBRARY=1",
+					"FD_SET_DEFINED",
+					"SOCKLEN_T_DEFINED",
+					"ENABLE_STACK_OVERFLOW_DETECTION",
+					"ENABLE_IO_SPLICE_SYSCALL",
+					"CONFIG_STACK_BACKEND=STACK_MMAP",
+					"CONFIG_STACK_OVERFLOW_DETECTION=1",
+					"YAML_VERSION_MAJOR=0",
+					"YAML_VERSION_MINOR=2",
+					"YAML_VERSION_PATCH=5",
+					"YAML_VERSION_STRING=\"0.2.5\"",
+					"$(inherited)",
+				);
+				GENERATE_INFOPLIST_FILE = NO;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/../android/hev-socks5-tunnel/src",
+					"$(SRCROOT)/../android/hev-socks5-tunnel/src/misc",
+					"$(SRCROOT)/../android/hev-socks5-tunnel/src/core/include",
+					"$(SRCROOT)/../android/hev-socks5-tunnel/third-part/yaml/include",
+					"$(SRCROOT)/../android/hev-socks5-tunnel/third-part/yaml/src",
+					"$(SRCROOT)/../android/hev-socks5-tunnel/third-part/lwip/src/include",
+					"$(SRCROOT)/../android/hev-socks5-tunnel/third-part/lwip/src/ports/include",
+					"$(SRCROOT)/../android/hev-socks5-tunnel/third-part/hev-task-system/include",
+					"$(SRCROOT)/../android/hev-socks5-tunnel/third-part/hev-task-system/src",
+				);
+				INFOPLIST_FILE = TunnelExtension/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_INSTALL_PATH = "@executable_path/../../Frameworks";
+				MTL_ENABLE_DEBUG_INFO = NO;
+				PRODUCT_BUNDLE_IDENTIFIER = com.arman.firefoxvpn.tunnel;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_OBJC_BRIDGING_HEADER = TunnelExtension/TunnelExtension-Bridging-Header.h;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VERSIONING_SYSTEM = "apple-generic";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+
+		294E64312CE664597885A1FE /* Profile */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				"CODE_SIGN_ENTITLEMENTS" = TunnelExtension/TunnelExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/Frameworks",
+				);
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"ENABLE_LIBRARY=1",
+					"FD_SET_DEFINED",
+					"SOCKLEN_T_DEFINED",
+					"ENABLE_STACK_OVERFLOW_DETECTION",
+					"ENABLE_IO_SPLICE_SYSCALL",
+					"CONFIG_STACK_BACKEND=STACK_MMAP",
+					"CONFIG_STACK_OVERFLOW_DETECTION=1",
+					"YAML_VERSION_MAJOR=0",
+					"YAML_VERSION_MINOR=2",
+					"YAML_VERSION_PATCH=5",
+					"YAML_VERSION_STRING=\"0.2.5\"",
+					"$(inherited)",
+				);
+				GENERATE_INFOPLIST_FILE = NO;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/../android/hev-socks5-tunnel/src",
+					"$(SRCROOT)/../android/hev-socks5-tunnel/src/misc",
+					"$(SRCROOT)/../android/hev-socks5-tunnel/src/core/include",
+					"$(SRCROOT)/../android/hev-socks5-tunnel/third-part/yaml/include",
+					"$(SRCROOT)/../android/hev-socks5-tunnel/third-part/yaml/src",
+					"$(SRCROOT)/../android/hev-socks5-tunnel/third-part/lwip/src/include",
+					"$(SRCROOT)/../android/hev-socks5-tunnel/third-part/lwip/src/ports/include",
+					"$(SRCROOT)/../android/hev-socks5-tunnel/third-part/hev-task-system/include",
+					"$(SRCROOT)/../android/hev-socks5-tunnel/third-part/hev-task-system/src",
+				);
+				INFOPLIST_FILE = TunnelExtension/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_INSTALL_PATH = "@executable_path/../../Frameworks";
+				MTL_ENABLE_DEBUG_INFO = NO;
+				PRODUCT_BUNDLE_IDENTIFIER = com.arman.firefoxvpn.tunnel;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_OBJC_BRIDGING_HEADER = TunnelExtension/TunnelExtension-Bridging-Header.h;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VERSIONING_SYSTEM = "apple-generic";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Profile;
+		};
+
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		331C8087294A63A400263BE5 /* Build configuration list for PBXNativeTarget "RunnerTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				331C8088294A63A400263BE5 /* Debug */,
+				331C8089294A63A400263BE5 /* Release */,
+				331C808A294A63A400263BE5 /* Profile */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		97C146E91CF9000F007C117D /* Build configuration list for PBXProject "Runner" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				97C147031CF9000F007C117D /* Debug */,
+				97C147041CF9000F007C117D /* Release */,
+				249021D3217E4FDB00AE95B9 /* Profile */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		97C147051CF9000F007C117D /* Build configuration list for PBXNativeTarget "Runner" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				97C147061CF9000F007C117D /* Debug */,
+				97C147071CF9000F007C117D /* Release */,
+				249021D4217E4FDB00AE95B9 /* Profile */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		366E3EF4E0E35C8F3090BDC6 /* Build configuration list for PBXNativeTarget "TunnelExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				11ECC7043DD1CC8AF518FCE9 /* Debug */,
+				6219B0F1C6952C5AB014B68B /* Release */,
+				294E64312CE664597885A1FE /* Profile */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		781AD8BC2B33823900A9FFBB /* XCLocalSwiftPackageReference "Flutter/ephemeral/Packages/FlutterGeneratedPluginSwiftPackage" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Flutter/ephemeral/Packages/FlutterGeneratedPluginSwiftPackage;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		78A3181F2AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FlutterGeneratedPluginSwiftPackage;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 97C146E61CF9000F007C117D /* Project object */;
+}

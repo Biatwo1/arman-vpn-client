@@ -1,0 +1,57 @@
+# Builds the iOS app: an unsigned IPA (Arman-VPN-<version>-iOS-unsigned.ipa)
+# for signing with an enterprise certificate afterwards (docs/IOS.md), the
+# same port as scripts/build-ios.sh. macOS only: Xcode builds iOS, not
+# Windows or Linux, so this runs in the cloud (a macOS runner) or on any
+# Mac with Xcode and the Flutter toolchain.
+#
+# Run it: Actions -> iOS -> Run workflow, then take the artifact (ios-ipa).
+name: iOS
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: 3.50.1
+  GOMOBILE_VERSION: v0.0.0-20260908204917-8b95e45f8d3e
+
+permissions:
+  contents: read
+
+jobs:
+  ipa:
+    runs-on: macos-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: core/go.mod
+          cache-dependency-path: core/go.sum
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: The IPA
+        run: bash scripts/build-ios.sh
+        env:
+          GOMOBILE_VERSION: ${{ env.GOMOBILE_VERSION }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ios-ipa
+          path: dist/*.ipa
+          if-no-files-found: error
+      # Everything the re-signing needs beside the IPA itself.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ios-entitlements
+          path: |
+            app/ios/Runner/Runner.entitlements
+            app/ios/TunnelExtension/TunnelExtension.entitlements
+          if-no-files-found: error
