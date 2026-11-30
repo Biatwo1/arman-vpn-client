@@ -48,12 +48,15 @@ echo "== the app"
 APP="app/build/ios/iphoneos/Runner.app"
 
 echo "== the tunnel extension"
-DERIVED="app/build/xcode"
+# -derivedDataPath needs -scheme (which the Flutter project gives only its
+# own targets), so the products go to SYMROOT/Release-iphoneos instead.
+BUILD="$PWD/app/build/xcode"
 xcodebuild -project app/ios/Runner.xcodeproj -target TunnelExtension \
-    -configuration Release -sdk iphoneos -derivedDataPath "$DERIVED" \
+    -configuration Release -sdk iphoneos \
+    SYMROOT="$BUILD" OBJROOT="$BUILD/obj" \
     CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_ENTITLEMENTS="" \
     -quiet build
-APEX="$DERIVED/Build/Products/Release-iphoneos/TunnelExtension.appex"
+APEX="$BUILD/Release-iphoneos/TunnelExtension.appex"
 
 echo "== the IPA"
 rm -rf "$OUT/ios-ipa" && mkdir -p "$OUT/ios-ipa/Payload"
