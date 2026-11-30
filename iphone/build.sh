@@ -4,7 +4,6 @@ cd "$(dirname "$0")/.."
 root="$PWD"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
-export IPHONEOS_DEPLOYMENT_TARGET=15.0
 export APP_BUNDLE_ID="${APP_BUNDLE_ID:-com.biatwo.armanvpn}"
 export APP_GROUP="${APP_GROUP:-group.$APP_BUNDLE_ID}"
 export APP_VERSION="$(sed -nE 's/^version: ([^+]+)\+.*/\1/p' app/pubspec.yaml)"
@@ -28,8 +27,10 @@ tar -xf "$tmp/hev.tar.xz" -C "$tmp/hev" --strip-components=1
 (cd "$tmp/hev" && make -s -j4 CC="$clang" PP="$clang" CFLAGS="$ARCH_FLAGS" static &&     xcrun libtool -static -o "$native/libHev.a" bin/libhev-socks5-tunnel.a third-part/{lwip/bin/liblwip,yaml/bin/libyaml,hev-task-system/bin/libhev-task-system}.a)
 cp "$tmp/hev/src/hev-main.h" "$native/"
 # Exercise HEV's Apple packet framing and mapped DNS without a VPN profile.
-(cd "$tmp/hev" && make -s clean && make -s -j4 CC=clang PP=clang static &&
-    xcrun clang -dynamiclib -Wl,-all_load -o "$tmp/libHevTest.dylib" bin/libhev-socks5-tunnel.a third-part/{lwip/bin/liblwip,yaml/bin/libyaml,hev-task-system/bin/libhev-task-system}.a)
+mac_clang="$(xcrun --sdk macosx --find clang)"
+mac_flags="-target $(uname -m)-apple-macos13.0 -isysroot $(xcrun --sdk macosx --show-sdk-path)"
+(cd "$tmp/hev" && make -s clean && make -s -j4 CC="$mac_clang" PP="$mac_clang" CFLAGS="$mac_flags" static &&
+    "$mac_clang" $mac_flags -dynamiclib -Wl,-all_load -o "$tmp/libHevTest.dylib" bin/libhev-socks5-tunnel.a third-part/{lwip/bin/liblwip,yaml/bin/libyaml,hev-task-system/bin/libhev-task-system}.a)
 python3 iphone/test_packet.py "$tmp/libHevTest.dylib"
 cp iphone/{Shared,PacketTunnel,Host}.swift "$native/"
 cp iphone/Extension-Bridge.h "$native/"
