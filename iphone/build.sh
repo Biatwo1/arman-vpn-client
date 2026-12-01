@@ -32,29 +32,7 @@ packet_test() {
     mac_flags="-target $(uname -m)-apple-macos13.0 -isysroot $(xcrun --sdk macosx --show-sdk-path)"
     (cd "$tmp/hev" && make -s clean && make -s -j4 CC="$mac_clang" PP="$mac_clang" CFLAGS="$mac_flags" static &&
         "$mac_clang" $mac_flags -dynamiclib -Wl,-u,_hev_socks5_tunnel_main_from_str -Wl,-u,_hev_socks5_tunnel_quit -o "$tmp/libHevTest.dylib" bin/libhev-socks5-tunnel.a third-part/{lwip/bin/liblwip,yaml/bin/libyaml,hev-task-system/bin/libhev-task-system}.a)
-    (cd core && ARMAN_HEV_TEST_LIBRARY="$tmp/libHevTest.dylib" go test -count=1 -v -run '^TestDarwinMappedDNS
-}
-packet_test &
-packet_test_pid=$!
-cp iphone/{Shared,PacketTunnel,Host}.swift "$native/"
-cp iphone/Extension-Bridge.h "$native/"
-# Some runner images install the CocoaPods gems using Homebrew's private Ruby.
-ruby -rxcodeproj -e 'puts Xcodeproj::VERSION' || gem install --user-install --no-document xcodeproj -v 1.27.0
-ruby iphone/project.rb
-(cd app && flutter pub get)
-if ! (cd app && flutter build ios --release --no-codesign -v --dart-define=APP_VERSION="$APP_VERSION" --dart-define=IPHONE_RUN="${GITHUB_RUN_ID:-0}" --dart-define=IPHONE_REPO="${GITHUB_REPOSITORY:-Biatwo1/arman-vpn-client}") > "$tmp/xcode.log" 2>&1; then
-    grep -Ei -C 3 'error:|error \(Xcode\)|multiple commands produce|note: target|cycle inside|undefined symbol|could not build|failed to build' "$tmp/xcode.log" | tail -230 || true
-    exit 1
-fi
-wait "$packet_test_pid"
-mkdir -p "$tmp/package/Payload"
-ditto app/build/ios/iphoneos/Runner.app "$tmp/package/Payload/Runner.app"
-(cd "$tmp/package" && /usr/bin/zip -qry "$root/dist/iphone/Arman-iPhone-unsigned.ipa" Payload)
-cp app/ios/Native/{Host,Tunnel}.entitlements dist/iphone/
-cp iphone/INSTALL.md dist/iphone/
-python3 iphone/verify.py dist/iphone/Arman-iPhone-unsigned.ipa
-(cd dist/iphone && shasum -a 256 *.ipa > SHA256SUMS)
- ./mobile)
+    (cd core && ARMAN_HEV_TEST_LIBRARY="$tmp/libHevTest.dylib" go test -count=1 -v -run TestDarwinMappedDNS ./mobile)
 }
 packet_test &
 packet_test_pid=$!
